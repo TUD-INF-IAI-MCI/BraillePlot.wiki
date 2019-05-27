@@ -1,0 +1,12 @@
+### Notes about the printer interface
+
+Tested for Index Everest D
+
+>>>
+- How can we both print plain text as well as floating dot graphics (including control sequences)? General approach possible?
+- Direct printing of String with javax causes problems with the printers interpretation
+- Use of predefined DovFlavors not possible, printer refuses with 'Invalid flavor' exception
+- Instead: Declare own javax.print.DocFlavor with MIME-Type "application/octet-stream" and class type "[B" (Byte Stream), this will cause the printer to interpret the byte stream by itself
+- This allows to print normal text (convert String to byte[]) and floating dot area (insert ASCII escape character byte values into byte string)
+>>>
+*Andrey, Leo*
