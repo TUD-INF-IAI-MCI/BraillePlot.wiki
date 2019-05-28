@@ -1,7 +1,7 @@
 **Must-have criteria:**
 
 * platform independent
-* printing without equidistant grid possible
+* printing without equidistant grid possible (i.e. with Braille characters)
 * printing on Everest-D V4 possible
 * three types of diagrams supported:
    * bar
