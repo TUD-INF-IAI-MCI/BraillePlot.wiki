@@ -1,19 +1,23 @@
 **Must-have criteria:**
 
-* platform independency 
+* platform independent
+* printing without equidistant grid possible
 * printing on Everest-D V4 possible
-* three types of diagrams:
+* three types of diagrams supported:
    * bar
    * line
    * scatter
-* linkage to GuiSvgPlott as independent library
+* linkage to GuiSvgPlott as independent library (--> also executable via command line)
 * processable input is CSV
 * two outputs:
    * Braille preview
    * printable format
-* extend GuiSvgPlott with a new dialog
+* GuiSvgPlott extended with a new dialog
+* fitted to the needs of blind people
+
 
 
 **Nice-to-have criteria:**
 
-* 
+* printing with equidistant grid possible
+* printing on other Braille printers possible
