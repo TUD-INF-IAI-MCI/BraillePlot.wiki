@@ -16,7 +16,6 @@
 * fitted to the needs of blind people
 
 
-
 **Nice-to-have criteria:**
 
 * printing with equidistant grid possible
