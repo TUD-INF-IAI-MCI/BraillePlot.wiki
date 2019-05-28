@@ -1,4 +1,4 @@
-Must-have criteria:
+**Must-have criteria:**
 
 * platform independency 
 * printing on Everest-D V4 possible
@@ -14,6 +14,6 @@ Must-have criteria:
 * extend GuiSvgPlott with a new dialog
 
 
-Nice-to-have criteria:
+**Nice-to-have criteria:**
 
 * 
