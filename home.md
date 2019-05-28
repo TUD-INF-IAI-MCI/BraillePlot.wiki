@@ -2,7 +2,7 @@ Navigation
 ----------
 
 ### [Basics](Basics)
-### [Criteria] (Criteria)
+### [Criteria](Criteria)
 ### [Conceptual design](Conceptual Design)
 ### [Software design](Software Design)
 ### [Implementation](Implementation)
