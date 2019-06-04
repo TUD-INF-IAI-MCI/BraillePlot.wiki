@@ -13,7 +13,7 @@ Tested for Index Everest D
 
 ### Notes about SvgPlott
 
-##### CSV format
+##### CSV input format
 *  Scatter and Line Plot
    *  name of the data sequence, "x1","x2","x3","x4",...,"y1","y2","y3","y4",...
 *  Bar Chart
