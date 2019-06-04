@@ -10,3 +10,12 @@ Tested for Index Everest D
 - This allows to print normal text (convert String to byte[]) and floating dot area (insert ASCII escape character byte values into byte string)
 >>>
 *Andrey, Leo*
+
+### Notes about SvgPlott
+
+# CSV format
+*  Scatter and Line Plot
+name of the data sequence, "x1","x2","x3","x4",...,"y1","y2","y3","y4",...
+*  Bar Chart
+first line for naming the x-axis: e.g. 1990, 1991, 1992, 1993,...
+each following line: name of the data sequence, value1, value2, value3, value4,...
