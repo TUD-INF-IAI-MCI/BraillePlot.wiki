@@ -11,7 +11,7 @@ Tested for Index Everest D
 >>>
 *Andrey, Leo*
 
-### Notes about SvgPlott
+### Notes about SvgPlott and GUI
 
 ##### CSV input format
 *  Scatter and Line Plot
