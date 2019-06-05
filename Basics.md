@@ -28,7 +28,7 @@ Not sure, what the group "overlay" is for...
 ##### GUI restrictions for printing with Braille characters
 *  no function plot due to low resolution
 *  "Ausgabegerät" could list possible printers
-*  "CSV Typ", "Datensatz"?
+*  "Datensatz"?
 *  "Trendlinie" is probably not relevant for us due to low resolution
 *  number of marks on axes is limited by number of Braille characters
 
