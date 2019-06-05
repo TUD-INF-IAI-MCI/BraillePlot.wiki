@@ -21,6 +21,6 @@ Tested for Index Everest D
    *  each following line: name of the data sequence, value1, value2, value3, value4,...
 
 ##### SVG tree
-[svg_tree.graphml](uploads/2d18490435281632fdb2faea63c11b1d/svg_tree.graphml)
+![Bildschirmfoto_2019-06-05_um_17.06.50](uploads/1d6b3a78c03a2e6915081b47a05bb47e/Bildschirmfoto_2019-06-05_um_17.06.50.png)
 
 *Richard*
