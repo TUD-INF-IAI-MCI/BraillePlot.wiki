@@ -22,7 +22,7 @@ Tested for Index Everest D
    *  each following line: name of the data sequence, value1, value2, value3, value4,...
 
 ##### SVG tree
-![Bildschirmfoto_2019-06-05_um_17.06.50](uploads/1d6b3a78c03a2e6915081b47a05bb47e/Bildschirmfoto_2019-06-05_um_17.06.50.png)
+![Bildschirmfoto_2019-06-05_um_18.31.13](uploads/10f7ee223c28f068a1030199ce180447/Bildschirmfoto_2019-06-05_um_18.31.13.png)
 Not sure, what the group "overlay" is for...
 
 ##### GUI restrictions for printing with Braille characters
