@@ -23,5 +23,6 @@ Tested for Index Everest D
 
 ##### SVG tree
 ![Bildschirmfoto_2019-06-05_um_17.06.50](uploads/1d6b3a78c03a2e6915081b47a05bb47e/Bildschirmfoto_2019-06-05_um_17.06.50.png)
+Not sure, what the group "overlay" is for...
 
 *Richard*
