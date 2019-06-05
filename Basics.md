@@ -20,4 +20,7 @@ Tested for Index Everest D
    *  first line for naming the x-axis: e.g. 1990, 1991, 1992, 1993,...
    *  each following line: name of the data sequence, value1, value2, value3, value4,...
 
+##### SVG tree
+[svg_tree.graphml](uploads/2d18490435281632fdb2faea63c11b1d/svg_tree.graphml)
+
 *Richard*
