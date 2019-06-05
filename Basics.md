@@ -25,4 +25,11 @@ Tested for Index Everest D
 ![Bildschirmfoto_2019-06-05_um_17.06.50](uploads/1d6b3a78c03a2e6915081b47a05bb47e/Bildschirmfoto_2019-06-05_um_17.06.50.png)
 Not sure, what the group "overlay" is for...
 
+##### GUI restrictions for printing with Braille characters
+*  no function plot due to low resolution
+*  "Ausgabegerät" could list possible printers
+*  "CSV Typ", "Datensatz"?
+*  "Trendlinie" is probably not relevant for us due to low resolution
+*  number of marks on axes is limited by number of Braille characters
+
 *Richard*
