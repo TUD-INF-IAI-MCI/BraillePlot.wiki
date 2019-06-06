@@ -3,7 +3,7 @@ A lot of research has been done on tactile graphics and the subcategory tactile 
 
 The main idea behind this projects concept is the translation of diagrams into a format that is printable on a braille embosser, from now on called braille diagrams in contrast to other forms of 'tactile diagrams' which are meant to be printed on a tactile printer.
 
-Similar projects have already been done but most focus on the braille based representation of graphics in a way equivalent to ASCII art and there is not nearly as much information about the criteria for 'good' braille diagrams, as there is for tactile diagrams. How can guidelines regarding the creation of tactile diagrams be applied on braille diagrams?
+Similar projects have already been done but most focus on the braille based representation of graphics in a way equivalent to ASCII art and there is not nearly as much information about the criteria for 'good' braille diagrams, as there is for tactile diagrams. So the simplest approach seems to be taking the existing guidelines regarding the creation of tactile diagrams and applying them on braille diagrams. Before this can be done, the main differences between regular tactile printing and braille embossing have to be identified.
 
 Main differences
 ----------------
@@ -68,7 +68,7 @@ The following example shows simple different line styles that are realized with 
 
 ![Braille line styles](uploads/f22274242c542a19e6f52956e8c1c10d/lines.PNG)
 
-Taking the low resolution of the grid into account, it becomes clear, that thicker lines become impracticable very soon. For a thickness of 3 dots, a single line dash already has a length of 1.4 centimetres in this example and the line consumes a lot of space. For our specific use case, styling options for lines of the smallest thickness (1 dot) are interesting, they can especially be used to enhance textures.
+Taking the low resolution of the grid into account, it becomes clear, that thicker lines become impracticable very soon. For a thickness of 3 dots, a single line dash already has a length of 1.4 centimetres in this example and the line consumes a lot of space. For our specific use case, styling options for lines of the smallest thickness (1 dot) are interesting, for example by using them in an axis aligned texture.
 
 ### Textures
 
@@ -82,8 +82,58 @@ For this purpose, a texture needs to include a distinguishable consistent compon
 
 The remaining textures are the 'dotted_pattern', 'dashed_lines', 'horizontal_line' or rather 'vertical_line' - depending on the orientation of the measured dimension - as well as the 'grid_pattern' which is 90 degree rotationally symmetric and can 'measure' both dimensions at once, since it is essentially a regular grid line.
 
+State of the Braille Embosser Art
+---------------------------------
+
+### Embossers
+
+Explain what a braille embosser is and how it is different from a tactile printer.
+
+Each embosser comes with its own set of features depending on the manufacturer and model. Still, three general modes of operation can be distinguished.
+
+### Modes of operation
+
+##### Text Mode
+
+The text mode is the most basic and least powerful way to operate an embosser. It is however the only mode that can be safely assumed to be supported by every braille embosser and therefor of great importance for the design of concrete diagram prototypes.
+
+Text mode operation of a braille embosser is typically done by sending an ASCII formatted string of characters in the form of a raw byte array to the printer although there can be exceptions for some specific models. By sending a basic text, consisting exclusively from printable characters, the text will be embossed with the embossers current or default settings. Each ASCII character is transformed into a braille character based on a mapping table.
+
+Typically the embosser settings can be adjusted directly via this text interface by sending a specific control sequence. The available settings are depending on the embosser model, but characteristic settings are:
+- vertical margins
+- binding size
+- character distance
+- line distance
+
+Models with even more sophisticated control sequences allow to change the context of the input interpretation by entering a different operational mode.
+(Give examples control sequences: Everest and Basic D; cite manual)
+
+##### Graphics Mode
+
+This mode is based on a predefined bitmap like equidistant grid. Research suggests that this mode is supported by a multitude of embossers, even older and lower-range price segment models.
+
+This mode of operation is typically entered by sending the respective control sequence to the text interface. The context of the input interpretation is then switched and a 'monochrome' raster image can be sent in the form of a byte stream where each byte encodes eight consecutive dots although there can be exceptions for some specific models.
+
+Further settings like the grid spacing can be enabled for this mode.
+
+##### Floating Dot Mode
+
+The floating dot mode works by defining single dots inside a two-dimensional cartesian coordinate system. While in the graphics mode the sent input respresents the states of dots with predefined positions, in this mode the input represents the positions of dots with a predefined state (active). Dot positions in this mode are basically not bound to any grid at all, aside from the minimum technical resolution of the embossing hardware, which for example is around 50 micrometers for the Index Everest-D V4.
+
+Similar to the graphics mode, this mode is also entered by sending a specific control sequence. The input must be an ASCII formatted list of points in the coordinate system although there can be exceptions for some specific models. Again, further special settings can be applied.
+
+### Consequences
+
+The existence of different operational modes deeply impacts the design of concepts and software in this project. It means, that there is no way to build a single concept or a single implementation that will give optimal results on every embosser. It is however possible to design a single basic concept and implementation that may not be giving optimal results, but will be working on every embosser. By keeping an extendable software design, better results can be achieved on specific models by futher specialization. This principle of an generalized extendable approach should be a guideline for the whole conceptual design and software design.
+
+It can be achieved by designing a basic solution under the assumption that only an unevenly spaced grid comprised of braille characters and lines (text mode operation) is available and the subsequent specialization towards an equidistant grid of arbitrary resolution.
+
 Concept prototypes
 ------------------
+
+In this chapter a general approach towards concrete prototypes of braille-embossable diagrams is used. The basic elements that are relevant for the prototype designs are the previously derived guidelines, known line styles and textures and of course the three identified printing modes.
+
+By recapitulating the three modes and considering the respective implications on the possible representations, it becomes very clear that different concepts are required for different modes of operation.
 
 The following prototypes are designed under the criteria from the previous list. A standard A4 sheet (297mm x 210mm) with a 10mm margin from all sides is assumed as available area for the diagram and the same for the legend. This leaves an area of 110 dots x 76 dots per sheet.
 
