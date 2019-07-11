@@ -50,8 +50,7 @@ In the following a table with all available properties is presented. All distanc
 | ------ | ------ | ------ | ------ | ------ |
 | printer. ||||
 || name | string | The name/model of the printer. |
-|| indent.top | non-negative double | The printers 'printing start point' distance from top page border. | X
-|| indent.binding | non-negative double | The printers 'printing start point' distance from left page border. | X
+|| indent.[top,left,bottom,right] | non-negative double | The printers fixed indentation from respective page border. | X
 || floatingDot.support | true/false | The printers capability to print floating dots. | X
 || floatingDot.resolution | non-negative double | The minimum distance between two dot centres. | X
 || raster.type | enum | The braille raster. Can be any of the following: '6-dot', '8-dot' | X
