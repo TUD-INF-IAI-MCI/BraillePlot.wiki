@@ -64,5 +64,5 @@ In the following a table with all available properties is presented. All distanc
 | format.[name]. ||||
 || page.width | non-negative integer | Horizontal page size. |
 || page.height | non-negative integer | Vertical page size. |
-|| margin.[top,left,bottom,right] | non-negative integer | Minimum margin from respective page border. |
+|| margin.[top,left,bottom,right] | non-negative integer | Minimum margin from respective page border. (Can have greater size in real output, because it will be a multiple of the cell size.) |
 || ... | ... | ... |
