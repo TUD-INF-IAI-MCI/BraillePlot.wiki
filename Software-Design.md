@@ -50,8 +50,8 @@ In the following a table with all available properties is presented. All distanc
 | ------ | ------ | ------ | ------ | ------ | ------ |
 | printer. ||||
 || name | string | The name/model of the printer. | &#10004; |
-|| mode | enum | The exporter implementation. Not case-sensitive. Can be 'normalprinter' or name of concrete specialization in combination with the printers name. | &#10004; | normalprinter
-|| brailletable (e.g. index_everest_d_v4_graphic_printer | relative filename | A file containing a brailletable mapping for the exporter. | &#10004; | eurobraille.properties
+|| mode | enum | The modus operandi with which the printer should print. Not case-sensitive. Can be 'normalprinter' or name of concrete specialization in combination with the printers name(e.g. index_everest_d_v4_graphic_printer). | &#10004; | normalprinter
+|| brailletable  | relative filename | A file containing a brailletable mapping for the exporter. | &#10004; | eurobraille.properties
 || floatingDot.support | true/false | The printers capability to print floating dots. | &#10004; | false
 || floatingDot.resolution | non-negative double | The minimum distance between two dot centres. | | 
 || constraint.[top,left] | non-negative double | The printers base indentation of printing area.| &#10004; | 0
