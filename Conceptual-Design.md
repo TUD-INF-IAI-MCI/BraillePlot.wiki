@@ -278,4 +278,21 @@ So the best arragement depends on how much categories have to be depicted in the
 
 ### Line charts
 
+Key Points:
+* which axis sclaing should be used? Possible are:
+  * Scaling for each data point. Drawback: 
+    * could be non uniform in itself, for example 1, 2, 3.5, 10
+    * could be non uniform with more than one line, for example 
+      * a: 1, 2, 3
+      * b: 1.5, 2.5, 3.5 
+  * Try to scale it so that each datapoint is as near as possible to the axis scale. Drawbacks:
+    * Outliers could stretch the whole plot unnecessary, especially for more than one line.
+  * Scaling according to the value range. Possible approaches are: 
+    * Dividing by the number of datapoints. Drawback: If a dataset is large, the plot gets messy
+    * Dividing, so that a minimum spacing is guaranteed.
+
+
+
+
+
 ### Scatter plots
