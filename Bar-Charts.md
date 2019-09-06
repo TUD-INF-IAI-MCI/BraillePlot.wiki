@@ -133,6 +133,6 @@ So the best arragement depends on how much categories have to be depicted in the
 
 ### Complex bar charts
 
-When it comes to displaying multiple sets of data in a single bar chart, there is the possibility to group the bars into categories or to stack them. However, stacked bar charts will not be discussed further or implemented, since they tend not to be well known amongst visually impaired users. In a recent evaluation conducted with a wide heterogenous set of 48 participants, "most participants were unfamiliar with stacked bars (69%). [...] The meaning of stacked bar charts can be misunderstood. Participants reported high mental effort when analysing data in stacked bar charts." (Engel & Weber, 2019, p.13)
+When it comes to displaying multiple sets of data in a single bar chart, there is the possibility to group the bars into categories or to stack them. However, stacked bar charts will not be discussed further or implemented, since they tend not to be well known amongst visually impaired users. In a recent evaluation conducted with a wide heterogenous set of 48 participants, "most participants were unfamiliar with stacked bars (69%). [...] The meaning of stacked bar charts can be misunderstood. Participants reported high mental effort when analysing data in stacked bar charts." (Engel & Weber, 2019: 13)
 
 1. Engel, Christin & Weber, Gerhard. (2019). User Study: A Detailed View on the Effectiveness and Design of Tactile Charts. 10.1007/978-3-030-29381-9_5.  
