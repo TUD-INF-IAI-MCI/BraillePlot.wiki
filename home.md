@@ -11,3 +11,7 @@ Navigation
 - ##### [Packages](Packages)
 ### [Implementation](Implementation)
 ### [User Study](User Study)
+
+
+##### References
+* Engel, Christin & Weber, Gerhard. (2019). User Study: A Detailed View on the Effectiveness and Design of Tactile Charts. 10.1007/978-3-030-29381-9_5.   
