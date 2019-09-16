@@ -64,7 +64,6 @@ In the following a table with all available properties is presented. All distanc
 || brailletable  | relative filename | A file containing a brailletable mapping for the exporter. | &#10004; | eurobraille.properties
 || floatingDot.support | true/false | The printers capability to print floating dots. | &#10004; | false
 || floatingDot.resolution | non-negative double | The minimum distance between two dot centres. | &#10004; if floating dot is supported | 
-|| floatingDot.minBarWidth | non-negative double | The desired minimum bar width for bar charts. | | 20
 || floatingDot.maxBarWidth | non-negative double | The desired maximum bar width for bar charts. | | 30
 || floatingDot.minBarDist | non-negative double | The desired minimum distance between bars for bar charts. | | 10
 || constraint.[top,left] | non-negative double | The printers base indentation of printing area.| &#10004; | 0
