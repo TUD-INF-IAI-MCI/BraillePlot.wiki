@@ -382,6 +382,8 @@ The finished configuration parsing system can be found in the package `de.tudres
 
 For the generation of a printable representation of anything, a model of the medium that is printed on is essential. While the package `brailleplot.printabledata` contains a model of data that can be sent to an embosser, it does so in a raw form, lacking information about the structure of the print medium (e.g. raster layout, multiple pages) and context information (printer, settings and similar).
 
+### Canvas
+
 Therefore my task was to create a wrapper holding raw data objects while also supplying this additional information. This wrapper is called the Canvas. Since different modes of embosser operation require different data structures, there is an abstract superclass called `AbstractCanvas` that manages abstract `PrintableData`. Every mode of operation can be associated with a refinement of the `PrintableData` interface. For the normal text mode - where the printer expects us to send ASCII formatted code representing a braille text - the `brailleplot.printabledata` package offers the `MatrixData`, where every row and column of dots in the available braille grid is stored inside a matrix-like structure.
 
 For this mode I implemented the `RasterCanvas`, which is a canvas that is specialized to manage multiple `MatrixData` instances. One for each page.
@@ -399,9 +401,32 @@ Basic print data management functionalities:
 And help functionalities:
 * quantifying continuous positions onto the represented raster
 
-... explain rectangle for layout purposes
+### Layout with rectangles
 
-... explain box model for calculation of printable area
+To offer an easy and standardized way to create a layout on a given area, I implemented the `Rectangle` class. A rectangle can represent different types of areas. For example, it can represent a page area with lengths measured in mm, but it can also represent a raster comprised of discrete braille cells or single dots.
+
+In any case however, it can guide the process of dividing a given area into subareas or moving them around - essential parts of creating a layout - by offering the following functionalities which were implemented:
+
+* getting and setting rectangle features (x, y, right, bottom, width, height)
+* translating a rectangle along x and y
+* scaling a rectangle by factors for x and y
+* creating a rectangle by copying a whole rectangle
+* creating a rectangle by removing or copying a fraction with defined length from one side of another rectangle
+* creating a rectangle by intersecting two rectangles
+
+### Calculation of printable area
+
+A combined use of the canvas and rectangle is the calculation and representation of the available are for printing. This depends on a number of factors: The size of the used paper sheet, indentations or size limits due to the printer hardware and user-defined margins.
+
+All of these factors are described in the configuration files and are available at the program runtime. But it would be complicated and unnecessary to let every implementation which generates output for the printer keep track of all that information. That's why the canvas uses a model of different "boxes" to calculate the available printing area.
+
+These boxes, which are represented with their sizes in millimetres by rectangles are:
+* page box, which represents a full paper sheet of the defined format
+* margin box, which represents the user-defined margins from the page edges
+* constraint box, which represents identations and maximum size limits due to device hardware or configuration
+* printable box, which represents the remaining available area
+
+First, the page box is created at position (0, 0) from the defined format size. The user-defined margins are removed from the page box to create the margin box. Then, the constraint box and margin box are translated such that the constraint boxes upper left corner is at (0, 0), being the new reference. In the last step, the printable box is created by intersecting the margin box and the constraint box.
 
 ## Rendering System
 
