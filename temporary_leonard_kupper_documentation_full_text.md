@@ -310,7 +310,7 @@ When comparing the results in the table above, the layout of horizontal bars on 
 
 When it comes to displaying multiple sets of data in a single bar chart, there is the possibility to group the bars into categories or to stack them. However, stacked bar charts will not be discussed further or implemented, since they tend not to be well known amongst visually impaired users. In a recent evaluation conducted with a wide heterogenous set of 48 participants, "most participants were unfamiliar with stacked bars (69%). [...] The meaning of stacked bar charts can be misunderstood. Participants reported high mental effort when analysing data in stacked bar charts." (Engel & Weber, 2019: 13)
 
-...
+### Bar width
 
 The width of the generated bars is mostly dependend on the overall available space and the distance between bars. When using textured bars, wider bars are considered more readable for the majority of visually impaired users as shown by (Engel & Weber, 2019: 13). Any implementation creating a braille version bar chart should therefore choose the maximum possible bar width. Since some users may disagree and to prevent *very wide* bars, a user defined limit should still be possible to apply.
 
@@ -380,7 +380,9 @@ The finished configuration parsing system can be found in the package `de.tudres
 
 ## Layout and Box Model
 
-... canvas as data container wrapper and info source
+For the generation of a printable representation of anything, a model of the medium that is printed on is essential. While the package `brailleplot.printabledata` contains a model of data that can be sent to an embosser, it does so in a raw form, lacking information about the structure of the print medium (e.g. raster layout, multiple pages) and context information (printer, settings and similar).
+
+Therefore my task was to create a wrapper holding raw data objects while also supplying this additional information. This wrapper is called the Canvas.
 
 ... explain rectangle for layout purposes
 
@@ -409,6 +411,14 @@ The finished configuration parsing system can be found in the package `de.tudres
 # Generation of Braille Bar Charts
 
 ... algorithm description
+
+# Axis Rasterizer
+
+... only short description
+
+# Legend Rasterizer
+
+... only short description
 
 # GuiSvgPlotIntegration
 
