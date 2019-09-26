@@ -384,7 +384,7 @@ For the generation of a printable representation of anything, a model of the med
 
 ### Canvas
 
-Therefore my task was to create a wrapper holding raw data objects while also supplying this additional information. This wrapper is called the Canvas. Since different modes of embosser operation require different data structures, there is an abstract superclass called `AbstractCanvas` that manages abstract `PrintableData`. Every mode of operation can be associated with a refinement of the `PrintableData` interface. For the normal text mode - where the printer expects us to send ASCII formatted code representing a braille text - the `brailleplot.printabledata` package offers the `MatrixData`, where every row and column of dots in the available braille grid is stored inside a matrix-like structure.
+Therefore my task was to create a wrapper holding raw data representations while also supplying this additional information. This wrapper is called the Canvas. Since different modes of embosser operation require different data structures, there is an abstract superclass called `AbstractCanvas` that manages abstract `PrintableData`. Every mode of operation can be associated with a refinement of the `PrintableData` interface. For the normal text mode - where the printer expects us to send ASCII formatted code representing a braille text - the `brailleplot.printabledata` package offers the `MatrixData`, where every row and column of dots in the available braille grid is stored inside a matrix-like structure.
 
 For this mode I implemented the `RasterCanvas`, which is a canvas that is specialized to manage multiple `MatrixData` instances. One for each page.
 
