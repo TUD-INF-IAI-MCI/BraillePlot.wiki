@@ -416,17 +416,21 @@ In any case however, it can guide the process of dividing a given area into suba
 
 ### Calculation of printable area
 
-A combined use of the canvas and rectangle is the calculation and representation of the available are for printing. This depends on a number of factors: The size of the used paper sheet, indentations or size limits due to the printer hardware and user-defined margins.
+An important use of the rectangle layout system is the calculation and representation of the available area for printing. This depends on a number of factors: The size of the used paper sheet, indentations or size limits due to the printer hardware and user-defined margins.
 
-All of these factors are described in the configuration files and are available at the program runtime. But it would be complicated and unnecessary to let every implementation which generates output for the printer keep track of all that information. That's why the canvas uses a model of different "boxes" to calculate the available printing area.
+All of these factors are described in the configuration files and are available at the program runtime. But it would be complicated and unnecessary to let every implementation which generates output for the printer, keep track of all that information. That's why the canvas uses a model of different rectangle "boxes" to calculate the available printing area.
 
 These boxes, which are represented with their sizes in millimetres by rectangles are:
-* page box, which represents a full paper sheet of the defined format
-* margin box, which represents the user-defined margins from the page edges
-* constraint box, which represents identations and maximum size limits due to device hardware or configuration
-* printable box, which represents the remaining available area
+* *page box*, which represents a full paper sheet of the defined format
+* *margin box*, which represents the area inside user-defined margins (from the page edges)
+* *constraint box*, which represents identations and maximum size limits due to device hardware or configuration
+* *printable box*, which represents the remaining available area
 
 First, the page box is created at position (0, 0) from the defined format size. The user-defined margins are removed from the page box to create the margin box. Then, the constraint box and margin box are translated such that the constraint boxes upper left corner is at (0, 0), being the new reference. In the last step, the printable box is created by intersecting the margin box and the constraint box.
+
+The `RasterCanvas` will need to do an additional step, which is dividing the *printable box* which describes an area in millimetres into an integer amount of discrete braille cells, creating the *raster box*.
+
+Now every implementation inside brailleplot that generates a tactile output can query the canvas for the *printable box* or *raster box*.
 
 ## Rendering System
 
