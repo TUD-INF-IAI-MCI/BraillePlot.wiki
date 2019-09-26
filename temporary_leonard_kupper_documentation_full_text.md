@@ -2,9 +2,319 @@
 
 ## General considerations
 
+A lot of research has been done on tactile graphics and the subcategory tactile diagrams.
+
+The main idea behind this projects concept is the translation of diagrams into a format that is printable on a braille embosser, from now on called braille diagrams in contrast to other forms of 'tactile diagrams' which are meant to be printed on a tactile printer.
+
+Similar projects have already been done but most focus on the braille based representation of graphics in a way equivalent to ASCII art and there is not nearly as much information about the criteria for 'good' braille diagrams, as there is for tactile diagrams. So the simplest approach seems to be taking the existing guidelines regarding the creation of tactile diagrams and applying them on braille diagrams. Before this can be done, the main differences between regular tactile printing and braille embossing have to be identified.
+
+Main differences
+----------------
+
+The usage of braille embossers instead of tactile printers introduces some differences that have an impact on the design of diagrams (and graphics in general), some depending on the embossers abilities:
+
+- reduced resolution
+- no equidistant grid
+- no different intensity levels
+- smaller print area
+
+The main consequences are:
+
+- lower information density (e.g. fewer diagram elements)
+- fewer styling options (textures, line-thickness, ...)
+- less overall space
+
+Known guidelines
+----------------
+
+The following papers and guidelines have been taken into account for this concept:
+
+- Engel, C. Kriterien zur Erstellung taktiler Diagramme und Diagrammbeschreibungen. [online] Available at: https://tu-dresden.de/ing/informatik/ai/mci/forschung/forschungsgebiete/mosaik-zugaengliche-grafiken-fuer-und-von-blinden-nutzern [Accessed 16.05.2019].
+- Prescher, D. and Bornschein, J. (2016). Richtlinien zur Umsetzung taktiler Grafiken. [online] Available at: http://www.qucosa.de/fileadmin/data/qucosa/documents/19616/PDF_A_1b_Richtlinien_TaktileGrafiken_accessible.pdf [Accessed 17.05.2019].
+
+A complete list of criteria for tactile diagrams that are partially derived from general criteria regarding tactile graphics is given in 'Kriterien zur Erstellung taktiler Diagramme und Diagrammbeschreibungen.'. (Engel, C.) In the following, the given definitions from this list are applied under the previously identified differences when using braille embossing instead of tactile printing. Most guidelines can be directly applied to our use case, but there are some specific particularities.
+
+The dot spacing has an impact on the maximum resolution, thicknesses and lengths. For the following list, the 6-dot braille ANSI standard ('American National Standard: Accessible and Usable Buildings and Facilities: 2003: Standard and Commentary. ICC/ANSI A117.1-2003. P151-163.', https://codes.iccsafe.org/content/ICCA117_12003/chapter-7-communication-elements-and-features#ICCA117.1_2003_Ch07_Sec703) is assumed, but on an equidistant grid. This means that between all neighboring dots a vertical and horizontal distance of 2.5mm from center to center is assumed. Dots have a diameter of 1.5mm. There are no additional distances between symbols and lines.
+
+| Element | Description | Braille particularities |
+| ------- | ----------- | ----------------------- |
+| **Title** |       in braille, containing diagram type
+||                  top-left horizontal alignment
+||                  maximum of 2 lines
+| **Axis** |        'continuous' lines | no real continuous line possible
+||                  requirement for tactile diagrams is minimum thickness of 1 mm | such small resolutions are not possible with braille. Instead, use thickness of 1 dot (1.5mm)
+||                  axis name (possibly including unit) in braille
+||                  value range divided by tickmarks, values in braille
+| **Legend** |      on separate sheet | depiction on same sheet mostly impossible because of lack of space
+||                  repeat diagram title for association
+||                  label as legend
+||                  legend symbols left aligned, right-hand captions
+||                  minimum symbol size: 25mm height x 12.5mm width | corresponds to 10 x 5 dots.
+||                  symbol group order: area-textures, line-styles, point-symbols, alphabetic keys, numeric keys
+||                  order inside groups corresponding to occurence in reading direction
+||                  symbols on equivalent scale on both sheets
+| **Gridlines** |   only if necessary for context, with recommended grid size of 20mm | corresponds to 8 dots
+||                  lower resolution than axis tickmarks possible
+||                  clearly distinguishable from other diagram contents | problem: few line-styles available, consider 'negative' lines
+||                  grid should be explained in legend
+| **Captions** |    no other captions in diagram area beside from: title, axis names, axis values
+||                  braille always horizontally aligned    
+| **Annotations** | describe context, remarks and adaptions of the diagram | same space problem as with legend, consider placing annotations on separate sheet or maybe on legend sheet if possible.
+
+
+Design options
+--------------
+
+### Line styles
+
+The following example shows simple different line styles that are realized with dots on an equidistant grid. The lines differ in thickness from 1 to 3 dots (1.5mm - 6.5mm) and each thickness is depicted as solid, dotted and dashed variant.
+
+![Braille line styles](uploads/f22274242c542a19e6f52956e8c1c10d/lines.PNG)
+
+Taking the low resolution of the grid into account, it becomes clear, that thicker lines become impracticable very soon. For a thickness of 3 dots, a single line dash already has a length of 1.4 centimetres in this example and the line consumes a lot of space. For our specific use case, styling options for lines of the smallest thickness (1 dot) are interesting, for example by using them in an axis aligned texture.
+
+### Textures
+
+A set of basic recommended textures for tactile graphics (Prescher, D. and Bornschein, J., 2016) has been applied to the dot grid in the example below, by filling a 10 by 10 square (2.4cm sidelength) with the respective texture. The exact pattern spacings had to be manipulated partially, because of the lower resolution. From left to right, the depicted textures in the upper row are called 'full_pattern', 'horizontal_line', 'vertical_line', 'diagonal_line1' and 'diagonal_line2'. The lower row shows the textures 'dashed_lines', 'grid_pattern', 'dotted_pattern', 'stair_pattern' and an empty box for comparison.
+
+![Braille textures](uploads/34f08c85d60fec2ab8717b1fb0252106/textures.PNG)
+
+The original purpose of the textures - to create distinguishable areas on a tactile graphic - is of course relevant for this specific use case, but it has to be extended further. Since it is hard to add reqular gridlines to a braille diagram, the texture should also be suitable to give an implicit scale, so that the dimensions of a tactile object can also be determined if the object is far from the nearest axis. (For example in a bar chart.)
+
+For this purpose, a texture needs to include a distinguishable consistent component, that is orthogonal to the coordinate systems axis and can be aligned with the axis units. For this reason, the full_pattern (no distinguishable components inside), the diagonal_line textures (not orthogonal) as well as the stair_pattern (orthogonal but not consistent) aren't suited.
+
+The remaining textures are the 'dotted_pattern', 'dashed_lines', 'horizontal_line' or rather 'vertical_line' - depending on the orientation of the measured dimension - as well as the 'grid_pattern' which is 90 degree rotationally symmetric and can 'measure' both dimensions at once, since it is essentially a regular grid line.
+
+State of the Braille Embosser Art
+---------------------------------
+
+### Embossers
+
+Explain what a braille embosser is and how it is different from a tactile printer.
+
+Each embosser comes with its own set of features depending on the manufacturer and model. Still, three general modes of operation can be distinguished.
+
+### Modes of operation
+
+##### Text Mode
+
+The text mode is the most basic and least powerful way to operate an embosser. It is however the only mode that can be safely assumed to be supported by every braille embosser and therefor of great importance for the design of concrete diagram prototypes.
+
+Text mode operation of a braille embosser is typically done by sending an ASCII formatted string of characters in the form of a raw byte array to the printer although there can be exceptions for some specific models. By sending a basic text, consisting exclusively from printable characters, the text will be embossed with the embossers current or default settings. Each ASCII character is transformed into a braille character based on a mapping table.
+
+Typically the embosser settings can be adjusted directly via this text interface by sending a specific control sequence. The available settings are depending on the embosser model, but characteristic settings are:
+- vertical margins
+- binding size
+- character distance
+- line distance
+
+Models with even more sophisticated control sequences allow to change the context of the input interpretation by entering a different operational mode.
+(Give examples control sequences: Everest and Basic D; cite manual)
+
+##### Graphics Mode
+
+This mode is based on a predefined bitmap like equidistant grid. Research suggests that this mode is supported by a multitude of embossers, even older and lower-range price segment models.
+
+This mode of operation is typically entered by sending the respective control sequence to the text interface. The context of the input interpretation is then switched and a 'monochrome' raster image can be sent in the form of a byte stream where each byte encodes eight consecutive dots although there can be exceptions for some specific models.
+
+Further settings like the grid spacing can be enabled for this mode.
+
+##### Floating Dot Mode
+
+The floating dot mode works by defining single dots inside a two-dimensional cartesian coordinate system. While in the graphics mode the sent input respresents the states of dots with predefined positions, in this mode the input represents the positions of dots with a predefined state (active). Dot positions in this mode are basically not bound to any grid at all, aside from the minimum technical resolution of the embossing hardware, which for example is around 50 micrometers for the Index Everest-D V4.
+
+Similar to the graphics mode, this mode is also entered by sending a specific control sequence. The input must be an ASCII formatted list of points in the coordinate system although there can be exceptions for some specific models. Again, further special settings can be applied.
+
+### Consequences
+
+The existence of different operational modes deeply impacts the design of concepts and software in this project. It means, that there is no way to build a single concept or a single implementation that will give optimal results on every embosser. It is however possible to design a single basic concept and implementation that may not be giving optimal results, but will be working on every embosser. By keeping an extendable software design, better results can be achieved on specific models by futher specialization. This principle of an generalized extendable approach should be a guideline for the whole conceptual design and software design.
+
+It can be achieved by designing a basic solution under the assumption that only an unevenly spaced grid comprised of braille characters and lines (text mode operation) is available and the subsequent specialization towards an equidistant grid of arbitrary resolution.
+
+Concept prototypes
+------------------
+
+In this chapter a general approach towards concrete prototypes of braille-embossable diagrams is used. The basic elements that are relevant for the prototype designs are the previously derived guidelines, known line styles and textures and of course the three identified printing modes.
+
+By recapitulating the three modes and considering the respective implications on the possible representations, it becomes very clear that different concepts are required for different modes of operation.
+
+The following prototypes are designed under the criteria from the previous list. A standard A4 sheet (297mm x 210mm) with a 10mm margin from all sides is assumed as available area for the diagram and the same for the legend. This leaves an area of 110 dots x 76 dots per sheet.
+
+### General template
+
+Since this work is about creating a software which is able to display a variety of diagrams via braille embossing and it is required to be extendable, a general approach to the conversion of diagram data in some form into a printable text output - such that it can be directly sent to an embosser - is needed.
+
+This requires a well-defined pipeline describing in which formats data will enter the system, which steps of processing it will undergo and in which formats it can be exported.
+In the chapter [Software Design](Software-Design) an overview on this pipeline is given.
+
+To keep this chapter purely about the conceptual part, a short analysis will be done to differentiate the various elements of the braille diagrams and in which group each element belongs: shared reusable elements or diagram type specific ones. It is also important to keep in mind that while this text will only deal with the implementation of three diagram types - namely line diagram, bar chart and scatter plot - a main goal is to keep the software extendable for all sorts of diagrams.
+
+A lot of known diagram types including their associated legends are potentially using the following elements indepent from the actual diagram type:
+- Texts (e.g. for titles, captions, explanation texts)
+- Textures (e.g. in bar charts, pie charts)
+- Axes (e.g. in line diagrams, scatter plots)
+- Legend
+
+Other elements seem to be more specifc to the actual diagram type:
+- Curves (line diagrams)
+- Straight Lines (radar charts)
+- Points (scatter plots)
+- Circles (pie charts)
+- Rectangles (box plots, bar charts)
+
+This means that the reusable elements texts, axes and textures should be developed in their own concepts, such that the 'higher-level' concepts for specific diagram types can then include them in an efficient way.
+
 ## Bar Charts
 
+A bar chart is a diagram, presenting comparable data in discrete categories in the form of rectangular bars, that have either their heights or lengths proportional to the represented values. Generally, it consists of two axis. A nominal axis, showing the compared categories and an interval scaled axis, representing the measured value.
 
+Beside the bar direction which can either be *vertical or horizontal*, two more properties will be distinguished for further considerations. First the diagram orientation, which is either *landscape or portrait* and second the distinction of categories, which can either be done by *axis labels or distinct textures*.
+
+### A uniform bar texture
+
+For categories which are distinguished by an axis label there is no need for distinct textures. As seen before, the availability of different line styles is very limited because of a lower resolution compared to tactile printing, but still use of line styles can be made to create a uniform texture, that provide an implicit scale to determine the bar size even when the axis is far away.
+
+The uniform texture is basically a simple line pattern, either horizontal or vertical depending on the axis rotation, with intermediate dotted lines. The following depiction shows an example bar with the normal 'vertical_line' texture on top of a bar with the modified texture.
+
+![uniform_bar_texture](uploads/7dab95c50477937733885cfcc43dfebc/uniform_bar_texture.png)
+
+The uniform texture can be applied as long as the spacing between the axis divisions (tickmarks) is an even number of (at least 4) dots. The texture is applied by aligning the solid lines with the tickmarks. In this way, the texture allows to distinguish between whole and half unit steps.
+
+### Basic bar chart prototype
+
+All depictions of the bar chart prototypes are generated using a software called 'QuickTac' by Duxbury Systems.
+
+![bar_charts_landscape](/uploads/1f22e924a5967161e15cf44fe2c7f68d/bar_charts_landscape.png)
+
+The given prototype shows a bar chart with uniform textured horizontal bars on an A4 sheet in landscape orientation. Of course, many other chart arrangements with varying advantages and disadvantages are possible.
+
+### Investiagtion of different chart arrangements
+
+In the following, an exemplary comparison of different arrangements and their impact on the depcitable amount of information is given.
+
+The arrangement of a bar chart depends on three relevant properties, while charts with vertically oriented bars are sometimes called line charts instead of bar charts. This will be ignored for the sake of simplicity:
+
+```mermaid
+graph TD;
+  bar_chart-->orientation;
+  bar_chart-->direction;
+  bar_chart-->textures;
+  orientation-->landscape;
+  orientation-->portrait;
+  direction-->vertical;
+  direction-->horizontal;
+  textures-->uniform;
+  textures-->distinct;
+```
+
+
+Technically the maximum amount of categories with distinct textures is limited by the amount of available textures. This is problematic, because appropriate distinguishable textures are rare when dealing with such low resolution.
+The width of bars with distinct texture is assumed to be 9 dots.
+Bars with uniform texture are described by 4 braille characters; horizontal: 5 dots wide, 1 dot spacing; vertical: 13 dots wide, 1 dot spacing.
+The axis units are 4 dots apart.
+Since changes of the resolution change the values linearly, this table can be used to compare the different arrangements.
+
+<table>
+    <thead>
+        <tr>
+            <th colspan=3>Properties</th>
+            <th colspan=2>Diagram area</th>
+            <th colspan=2>Max. possible:</th>
+        </tr>
+        <tr>
+            <th>Orientation</th>
+            <th>Direction</th>
+            <th>Textures</th>
+            <th>width (dots)</th>
+            <th>height (dots)</th>
+            <th># Categories (Bars)</th>
+            <th># Axis divisions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=4>landscape</td>
+            <td rowspan=2>horizontal</td>
+            <td>uniform</td>
+            <td>93</td>
+            <td>56</td>
+            <td>9</td>
+            <td>23</td>
+        </tr>
+        <tr>
+            <td>distinct</td>
+            <td>105</td>
+            <td>56</td>
+            <td>5 (4)</td>
+            <td>26</td>
+        </tr>
+        <tr>
+            <td rowspan=2>vertical</td>
+            <td>uniform</td>
+            <td>106</td>
+            <td>54</td>
+            <td>7</td>
+            <td>13</td>
+        </tr>
+        <tr>
+            <td>distinct</td>
+            <td>106</td>
+            <td>58</td>
+            <td>10 (4)</td>
+            <td>14</td>
+        </tr>
+        <tr>
+            <td rowspan=4>portrait</td>
+            <td rowspan=2>horizontal</td>
+            <td>uniform</td>
+            <td>59</td>
+            <td>90</td>
+            <td>14</td>
+            <td>14</td>
+        </tr>
+        <tr>
+            <td>distinct</td>
+            <td>71</td>
+            <td>90</td>
+            <td>8 (4)</td>
+            <td>17</td>
+        </tr>
+        <tr>
+            <td rowspan=2>vertical</td>
+            <td>uniform</td>
+            <td>72</td>
+            <td>88</td>
+            <td>5</td>
+            <td>22</td>
+        </tr>
+        <tr>
+            <td>distinct</td>
+            <td>72</td>
+            <td>92</td>
+            <td>7 (4)</td>
+            <td>23</td>
+        </tr>
+    </tbody>
+</table>
+
+So the best arragement depends on a number of different factors:
+* amount of depicted bars
+* existence of different datasets
+* desired value resolution
+
+Since the goal of this analysis is to create a general concept, it should be able to not only cope with simple bar charts (i.e. single dataset) but also with complex charts featuring a comparison of multiple datasets. As it will become clear in the next sections discussion, this will require the use of bar textures.
+
+When comparing the results in the table above, the layout of horizontal bars on a portrait format seems to deliver a good general tradeoff between the possible amount of bars and the value resolution. Because of this, the implementation will create horizontally oriented bars. The page orientation is actually not crucial for the implementation because of the way the rendering system is designed. This means that the same algorithm can be used to draw the given chart on any format, as long as some properties minimum limits are not violated. Different formats will simply result in different amounts of depictable bars and in different value ranges regarding resolution.
+
+### Complex bar charts
+
+When it comes to displaying multiple sets of data in a single bar chart, there is the possibility to group the bars into categories or to stack them. However, stacked bar charts will not be discussed further or implemented, since they tend not to be well known amongst visually impaired users. In a recent evaluation conducted with a wide heterogenous set of 48 participants, "most participants were unfamiliar with stacked bars (69%). [...] The meaning of stacked bar charts can be misunderstood. Participants reported high mental effort when analysing data in stacked bar charts." (Engel & Weber, 2019: 13)
+
+...
+
+The width of the generated bars is mostly dependend on the overall available space and the distance between bars. When using textured bars, wider bars are considered more readable for the majority of visually impaired users as shown by (Engel & Weber, 2019: 13). Any implementation creating a braille version bar chart should therefore choose the maximum possible bar width. Since some users may disagree and to prevent *very wide* bars, a user defined limit should still be possible to apply.
+
+Engel & Weber (2019) also presented the importance of the bar distance for the chart readability. Because of this, the user should also be able to define the distances between groups of bars and bars inside a group.
 
 # Software Design
 
