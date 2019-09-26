@@ -430,7 +430,7 @@ First, the page box is created at position (0, 0) from the defined format size. 
 
 The `RasterCanvas` will need to do an additional step, which is dividing the *printable box* which describes an area in millimetres into an integer amount of discrete braille cells, creating the *raster box*.
 
-Now every implementation inside brailleplot that generates a tactile output can query the canvas for the *printable box* or *raster box*.
+Now every implementation inside brailleplot that generates a tactile output can query the canvas for the *printable box* or *raster box* and as long as it only creates output inside these areas, it can be assured to not violate any limitations and meet all format requirements.
 
 ## Rendering System
 
