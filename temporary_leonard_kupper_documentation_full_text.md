@@ -769,25 +769,33 @@ Whenever it is invoked by the rendering system, it will read the parameters from
 
 This phase is basically used to divide the available area into smaller subareas for the different chart elements.
 
-1. The canvas `cellRectangle` is queried.
-2. The title height is calculated and cropped from the `cellRectangle` top. An Exception is thrown when it exceeds the maximum height.
-3. The title padding is cropped from the `cellRectangle` top.
-4. One line is cropped from the `cellRectangle` top for the y-axis caption.
-5. One line is cropped from the `cellRectangle` bottom for the x-axis caption.
-6. Two more lines are cropped from the `cellRectangle` bottom for the x-axis.
-7. The required amount of columns for the bar group captions is cropped from the `cellRectangle` left.
-8. The caption padding is cropped from the `cellRectangle` left.
-9. One line is cropped from the `cellRectangle` left for the y-axis.
-10. From the remaining rectangles width the amount of available distinguishable units is calculated and the value range of the chart is divided by the units and corrected to be of some useful ratio. This calculated unit size is the range between two axis tickmarks.
+1. The canvas cellRectangle is queried.
+2. The title height is calculated and cropped from the cellRectangle top. An Exception is thrown when it exceeds the maximum height.
+3. The title padding is cropped from the cellRectangle top.
+4. One line is cropped from the cellRectangle top for the y-axis caption.
+5. One line is cropped from the cellRectangle bottom for the x-axis caption.
+6. Two more lines are cropped from the cellRectangle bottom for the x-axis.
+7. The required amount of columns for the bar group captions is cropped from the cellRectangle left.
+8. The caption padding is cropped from the cellRectangle left.
+9. One line is cropped from the cellRectangle left for the y-axis.
+10. From the remaining rectangles width the amount of available distinguishable units is calculated and the value range of the chart is divided by the units and corrected to be of some useful ratio. This calculated unit size is the range between two axis tickmarks. The order of magnitude of the unit is factored out and stored for the legend.
 11. From the remaining rectangles height and the total amount of bars and groups in the diagram data, the bar thickness is calculated: [How this is done, is described here.](Implementation#calculating-the-bar-thickness)
 
 ## Chart rasterizing phase
 
 This phase is used to draw every element of the chart onto it's previously calculated area in the chart.
 
+1. The title is rasterized with the `LibLouisBrailleTextRasterizer`
+2. The y-axis and x-axis are rasterized with the `LinearMappingAxisRasterizer`
+3. The bar groups are rasterized. This is done by successively alternating between **(a)** cropping the bar padding or group padding from the chart area cell rectangles top and drawing the bar borders with the rasterizer default functionality `Rasterizer.drawLine(...)` into the upper and lower ends of the padding and **(b)** cropping the calculated bar thickness from the chart area cell rectangles top and filling it with the n-th texture (n being the position of the data series inside the group), by calling the `TextureRasterizer` and writing the group cation to the left of the y-axis when in the middle of a group.
 
+The length of the bar is calculated by dividing the the specified value in the dataset by the previously calculated unit size (the value range between two tickmarks). The spacing between tickmarks is known and constantly set to 4 dots on the braille grid. (i.e. 2 braille cells)
+
+Whenever a group caption is written in the process, it is added to an explanation map (`Map<String, String>`), with the caption letter as symbol and the real name of the data category as description. In the same way, whenever a texture is encountered for the first time, it is added to another explanation map (`Map<Texture, String>`).
 
 ## Legend rasterizing phase
+
+The last phase is used to create a legend for the chart. This is done with the `LegendRasterizer` which is specifically designed for this purpose. The textures, symbols and their descriptions come from the previously gathered explanation maps.
 
 # Axis Rasterizer
 
