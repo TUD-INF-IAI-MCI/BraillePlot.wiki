@@ -412,9 +412,12 @@ The cascading of configuration files can be used to supply a default configurati
 
 Altough it was decided to use Java Property Files, the feature is designed to be extendable by implementing other kinds of configuration parsers for different data structures by extending the abstract classes and implementing the interfaces a fully functional configuration parser is comprised of.
 
-... Class diagram
+The following diagrams describe the design of the parser and the internal representation of the configuration.
+![ConfigParser.svg](/uploads/940192ab5f998357863e892d02408db6/ConfigParser.svg)
 
 The class `Configurable` is the abstract superclass for everything that can be associated with user-defineable parameters. In our case these concrete configurable classes are `Printer`, `Representation` and `Format`. If new namespaces are required, for example in the case of an extension done to the software, they can be implemented by extending `Configurable`.
+
+![ConfigRepresentation.svg](/uploads/3913a0a5eab0a1dc2a5295f6adcf88ef/ConfigRepresentation.svg)
 
 The cascading feature is implemented by `Configurable`'s fallback member and internal querying behaviour.
 
@@ -426,7 +429,38 @@ The `Validator` interface is used to make sure that:
 Currently you'll find one concrete implementation of the Validator, which is called `JavaPropertiesConfigurationValidator`.
 Valid parameters can be defined in the classes constructor in the following way:
 
-... code example
+```
+        // Definition of type checker predicates
+        Predicate<String> requireEmpty = String::isEmpty;
+        Predicate<String> requireNotEmpty = requireEmpty.negate();
+        Predicate<String> requireInteger = JavaPropertiesConfigurationValidator::checkIfInteger;
+        Predicate<String> requireNonZero = JavaPropertiesConfigurationValidator::checkIfNonZero;
+        Predicate<String> requireDouble = JavaPropertiesConfigurationValidator::checkIfDouble;
+        Predicate<String> requireBoolean = JavaPropertiesConfigurationValidator::checkIfBoolean;
+        Predicate<String> requirePositive = JavaPropertiesConfigurationValidator::checkIfPositive;
+
+        // Definition of valid printer properties
+        definePrinterProperty("name", requireNotEmpty);
+        definePrinterProperty("mode", requireNotEmpty);
+        definePrinterProperty("brailletable", requireNotEmpty, false);  // checked in interpretation
+        definePrinterProperty("semantictable", requireNotEmpty, false); // before predicate validation
+        definePrinterProperty("floatingDot.support", requireBoolean);
+        definePrinterProperty("floatingDot.resolution", requireDouble.and(requirePositive), false);
+        definePrinterProperty("constraint.top", requireDouble.and(requirePositive));
+        // ...
+
+        // Definition of valid format properties
+        defineFormatProperty("page.width", requireInteger.and(requirePositive));
+        defineFormatProperty("page.height", requireInteger.and(requirePositive));
+        defineFormatProperty("margin.top", requireInteger.and(requirePositive));
+        // ...
+
+        // Definition of valid representation properties
+        defineRepresentationProperty("general.nonexistentDataText", requireNotEmpty);
+        defineRepresentationProperty("general.maxTitleHeight", requireInteger.and(requirePositive).and(requireNonZero));
+        defineRepresentationProperty("rasterize.barChart.maxBarThickness", requireInteger.and(requirePositive));
+        // ...
+```
 
 Whenever a new feature is added to the software it can define its configurable parameters at this central location. The value is validated with a predicate function. There is a standard set of predicates currently available, but if a new one is required it also can simply be added to the Validator class.
 
@@ -435,6 +469,10 @@ The Configurable objects are created on program startup from the default and the
 ... code example
 
 As can be seen, the Configurable features methods to convert the internal value to the required data type. The caller has the responsibility to choose a data type that fits the valid value range of the property.
+
+Here is a sequence diagram showing the typical way the configuration is parsed and queried:
+
+![config_parser_example_sequence.svg](/uploads/03853fd6fdab09d0623d0f8a1588f92f/config_parser_example_sequence.svg)
 
 The finished configuration parsing system can be found in the package `de.tudresden.inf.mci.brailleplot.configparser`
 
