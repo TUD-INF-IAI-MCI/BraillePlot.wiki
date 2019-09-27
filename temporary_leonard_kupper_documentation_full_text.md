@@ -434,15 +434,54 @@ Now every implementation inside brailleplot that generates a tactile output can 
 
 ## Rendering System
 
-... give gist of the structure
+Before I could tackle the task of implementing an algorithm that would create bar charts on a braille raster, I first had to consider how the general rendering system could be set up. The term *rendering* is used as it does include different ways of generating printable output. Looking back on the typical modes of operation, we have already seen the `RasterCanvas` for outputs in text mode, meaning that only a grid of dots in braille cells is available as output medium. Another type of canvas is the `PlotCanvas`, for outputs in floating dot mode, meaning that the embossing device expects a set of points with specified coordinates, with a much higher localization precision. The `PlotCanvas` however was not part of my task.
 
-... explain connection to the canvas
+In the rendering process, you'll find the same distinction between different modes of operation. That is why we designed and implemented a complete rasterizer structure, which is essentially a system creating tactile output by operating on a `RasterCanvas` while there is also a stongly separated plotter structure, which essentially is a parallel structure to the rasterizer system, but optimized to work on a `PlotCanvas`. So whenever the word rendering is used, it means rasterizing on a discrete braille grid, or plotting on a continous coordinate system.
+
+My task was to create a base for the rendering system, which is required to handle these different modes.
+
+All representations of anything that can be rendered in a tactile way is grouped by the `Renderable` interface. It has no function, it is only used to mark a class as being able to be rendered.
+
+To create a simple interface for the rendering process, the class `MasterRenderer` was implemented. It acts like a facade to the internal rasterizing and plotting system. It is created with context information from the Configurables:
+
+`renderer = new MasterRenderer(printer, representation, format)`
+
+and offers methods to start rendering jobs:
+
+```
+RasterCanvas rc = renderer.rasterizer(renderableObject);
+PlotCanvas pc = renderer.plot(renderableObject);
+```
+
+It is important to mention that I did only implement the functionality for the rasterizing. The parallel plotting structure was added later.
+
+The following description is meant to help understanding what is happening when the `rasterize()` method is called: 
+
+1. Internally the MasterRenderer will create a compatible `RasterCanvas` from the supplied context information. Compatible means that the size of the canvas is conform to the available printing area and that the raster it represents is equal to the currently configured pin raster of the embossing device. This of course relies on the correct information in the config file.
+2. It will then pass the renderable object and the created canvas to the currently selected `RenderingBase`. The `RenderingBase` contains a map of different renderable types and the corresponding algorithm to invoke. The MasterRenderer follows a strategy pattern, so the `RenderingBase` can be switched at runtime, allowing to apply a completely different set of algorithms if needed.
+3. The `RenderingBase` will call the concrete algorithm, supplying it with the `Renderable` and the `RasterCanvas`. The algorithm creates a representation of the given renderable object on the canvas and returns.
+4. The MasterRenderer passes the canvas object now containing the finished tactile result back to the caller.
 
 ### Rasterizer
 
-... class diagrams
+The algorithms that rasterize a specific renderable object onto a RasterCanvas are implementations of the generic functional interface `Rasterizer<T extends Renderable>`. It is consisting of one method:
 
-... explain default functionalities of rasterizer interface
+`rasterizer(T, RasterCanvas)`
+
+However it is also supplying default functionality for very basic operations:
+* filling an area
+* drawing vertical and horizontal lines (solid and dashed possible)
+* drawing rectangles
+
+The following image depicts a class diagram giving a overview for the design of the rasterizer system as part of the rendering:
+
+![rendering_basic.svg](uploads/c37a67538cdfa24942301508418c02f3/rendering_basic.svg)
+
+As you can see, there are concrete implementations called `FunctionalRenderingBase` and `FunctionalRasterizer`. The `FunctionalRasterizer` implementation uses a functional approach that makes it possible to not only define a rasterizer as a class implementing ther `Rasterizer` interface. It is also possible to bind a method reference or a anonymous function (lambda) to it. The `FunctionalRenderingBase` is a collection of `FunctionalRasterizer`s.
+
+This second class diagram shows a more detailed view of the rasterizer system. You can see that there are many implementations of concrete rasterizer algorithms for different types of renderable objects:
+
+![rendering_detail.svg](uploads/a5c9fa84a7de13a68d7c2d4d65dd0941/rendering_detail.svg)
 
 ### Simple Example and Extendability Showcase: An Image Rasterizer
 
