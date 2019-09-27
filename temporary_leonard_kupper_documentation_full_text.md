@@ -473,11 +473,11 @@ However it is also supplying default functionality for very basic operations:
 * drawing vertical and horizontal lines (solid and dashed possible)
 * drawing rectangles
 
-The following image depicts a class diagram giving a overview for the design of the rasterizer system as part of the rendering:
+The following image depicts a class diagram giving an overview for the design of the rasterizer system as part of the rendering:
 
 ![rendering_basic.svg](uploads/c37a67538cdfa24942301508418c02f3/rendering_basic.svg)
 
-As you can see, there are concrete implementations called `FunctionalRenderingBase` and `FunctionalRasterizer`. The `FunctionalRasterizer` implementation uses a functional approach that makes it possible to not only define a rasterizer as a class implementing ther `Rasterizer` interface. It is also possible to bind a method reference or a anonymous function (lambda) to it. The `FunctionalRenderingBase` is a collection of `FunctionalRasterizer`s.
+As you can see, there are concrete implementations called `FunctionalRenderingBase` and `FunctionalRasterizer`. The `FunctionalRasterizer` implementation uses a functional approach that makes it possible to not only define a rasterizer as a class implementing ther `Rasterizer` interface. It is also possible to bind a method reference or a anonymous function (lambda) to it. Same applies for the plotting structure where it would be possible to have a `FunctionalPlotter`. The `FunctionalRenderingBase` then is a collection of `FunctionalRasterizer`s and `FunctionalPlotter`s.
 
 This second class diagram shows a more detailed view of the rasterizer system. You can see that there are many implementations of concrete rasterizer algorithms for different types of renderable objects:
 
