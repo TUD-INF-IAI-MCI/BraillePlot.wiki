@@ -324,25 +324,85 @@ Engel & Weber (2019) also presented the importance of the bar distance for the c
 
 An important goal of our project is to create not only a specialized solution for the given tasks, but to create a software which is extendable and flexible. We don't want to have all the various parameters that influence the diagram generation being coded into the source. Instead it is required to have a central location for all kinds of settings regarding the abilities of the used printer, the format to print on and the way how different aspects of data should be represented.
 
-One of my tasks was to design a software feature handling these configurations. I compared three different data structures that could be used to hold such information:
+One of my tasks was to design a software feature handling these configurations. I compared four different data structures that could be used to hold such information:
 
+- JSON
 - XML
 - Java Property Files
 - INI Files
 
-... comparison and decision
+Criteria that should be considered when comparing the alternatives are:
+- readability for users without technical background
+- ease of implementing the parsing
+- structural abilities of the format
 
-The configuration parameters will be structured in a tree of different namespaces. The root namespaces are:
+A problem with using JSON and XML is that they are probably not very readable for all users and that the syntax can easily be broken unintentionally, making the configuration file not parseable if broken. The INI format is a windows specific format with very easy structure, leading to good readability, but ther is no native support for it in Java, which would require the use of a third party library. Java Property Files however can be used to same an equally simple structure with good readability while being natively supported in Java. (`java.util.Properties`). For this reason, it was decided to use this format.
+
+The configuration parameters in the Java Property Files will be structured in a tree-like fashion of dot separated different namespaces. The root namespaces are:
 
 - printer: Configuration parameters regarding the used printing device, its abilities and communication
 - format: Configuration parameters regarding the page format and layout.
 - representation: Configuration parameters regarding the behaviour of algorithms that generate a representation of input data.
 
-... show tree graphic
+```mermaid
+graph TD;
+  *root*-->printer;
+  *root*-->representation;
+  *root*-->format;
+  printer-->name;
+  printer-->mode;
+  printer-->...;
+  representation-->general;
+  general-->maxTitleHeight;
+  general-->.......;
+  format-->A4;
+  format-->B5;
+  format-->....;
+  A4-->page;
+  page-->width;
+  page-->height;
+  A4-->.....;
+  B5-->......;
+```
 
 The following table shows all parameters that can be set at the current state of the project.
 
-... table
+| Prefix | Property | Content | Description | Required | Default |
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| printer. ||||
+|| name | string | The name/model of the printer. | &#10004; |
+|| mode | enum | The modus operandi with which the printer should print. Not case-sensitive. Can be 'normalprinter' or name of concrete specialization in combination with the printers name(e.g. index_everest_d_v4_graphic_printer). | &#10004; | normalprinter
+|| brailletable  | relative filename | A file containing a brailletable mapping for the exporter. | &#10004; | eurobraille.properties
+|| floatingDot.support | true/false | The printers capability to print floating dots. | &#10004; | false
+|| floatingDot.resolution | non-negative double | The minimum distance between two dot centres. | &#10004; if floating dot is supported | 
+|| constraint.[top,left] | non-negative double | The printers base indentation of printing area.| &#10004; | 0
+|| constraint.[width,height] | non-negative double | The printers hardware limitation of printing area.| |
+|| raster.constraint.[top,left] | non-negative double | Further raster constraints: border from top or left raster edge. Difference to 'printer.constraint': measured in full cells instead of mm.| &#10004; | 0
+|| raster.constraint.[width,height] | non-negative double | Further raster constraints: fixed char per line limit or line per page limit. Difference to 'printer.constraint': measured in full cells instead of mm.| |
+|| raster.type | enum | The braille raster. Can be any of the following: '6-dot', '8-dot' | &#10004; | 6-dot
+|| raster.cellDistance.horizontal | non-negative double | Horizontal distance between two consecutive braille characters. | &#10004; | 3.6
+|| raster.cellDistance.vertical | non-negative double | Vertical distance between two braille lines. | &#10004; | 4.8
+|| raster.dotDistance.horizontal | non-negative double | Horizontal distance between two dots inside a braille cell. | &#10004; | 2.5
+|| raster.dotDistance.vertical | non-negative double | Vertical distance between two dots inside a braille cell. | &#10004; | 2.5
+|| raster.dotDiameter | non-negative double | Diameter of a single dot. | &#10004; | 1.5
+| format.[name]. ||||||
+|| page.width | non-negative integer | Horizontal page size. | &#10004; | 210
+|| page.height | non-negative integer | Vertical page size. | &#10004; | 297
+|| margin.[top,left,bottom,right] | non-negative integer | Desired minimum margin from respective page border. (Can have greater size in real output, because it will be a multiple of the cell size.) | &#10004; | 10
+| representation. ||||||
+|| general.nonexistentDataText | string | The placeholder text inserted for missing data. | &#10004; | n/a
+|| general.maxTitleHeight | non-negative non-zero integer | The maximum height of the diagram title bar in lines. | &#10004; | 2
+|| rasterize.barChart.maxBarThickness | non-negative integer | The maximum thickness of bars in braille cells. | &#10004; | 3
+|| rasterize.barChart.minBarThickness | non-negative integer | The minimum thickness of bars in braille cells. | &#10004; | 1
+|| rasterize.barChart.padding.title | integer | Vertical padding between title bar and diagram area in braille cells. | &#10004; | 0
+|| rasterize.barChart.padding.caption | integer | Horizontal padding between bar group cations and the bars in braille cells. | &#10004; | 1
+|| rasterize.barChart.padding.groups | integer | Vertical padding between two groups of bars (excluding borders) in braille cells. | &#10004; | 2
+|| rasterize.barChart.padding.bars | integer | Vertical padding between two bars in the same group (excluding borders) in braille cells. | &#10004; | 1
+|| floatingDot.minBarWidth | non-negative double | The desired minimum bar width for bar charts. | &#10004; | 20
+|| floatingDot.maxBarWidth | non-negative double | The desired maximum bar width for bar charts. | &#10004; | 30
+|| floatingDot.minBarDist | non-negative double | The desired minimum distance between bars for bar charts. | &#10004; | 10
+|| floatingDot.secondAxis | true/false | Decides wether a second y-axis will be plotted on the right side. | &#10004; | true
+|| floatingDot.frames | true/false | Decides wether frames should be drawn around data points in line plots. | &#10004; | true
 
 Another requirement was to design the configuration in a way that makes it possible to cascade different configuration files and to include configuration files into each other.
 
