@@ -803,7 +803,8 @@ I implemented a very simple rasterizer for axes in a class called `LinearMapping
 
 # Legend Rasterizer
 
-same.
+I additionally implemented a simple solution for the creation of legends, in a class called `LegendRasterizer`. It basically works by displaying the a title with a prefix "Legende: " and on the following lines it lists explanations  in columns that it is getting from explanation lists which are passed by the caller. The explanation lists can either be of type Map<String,String>, meaning that the first string is some kind of symbol and the second string is a description of that symbol, or of type Map<Texture,String> which is used to explain the meaning of textures.
+Each explanation map also has its own headline which is displayed at the beginning of the line before the respective explanation list.
 
 # GuiSvgPlotIntegration
 
