@@ -539,6 +539,8 @@ The `RasterCanvas` will need to do an additional step, which is dividing the *pr
 
 Now every implementation inside brailleplot that generates a tactile output can query the canvas for the *printable box* or *raster box* and as long as it only creates output inside these areas, it can be assured to not violate any limitations and meet all format requirements.
 
+The layout system can be found in the package `brailleplot.package`.
+
 ## Rendering System
 
 Before I could tackle the task of implementing an algorithm that would create bar charts on a braille raster, I first had to consider how the general rendering system could be set up. The term *rendering* is used as it does include different ways of generating printable output. Looking back on the typical modes of operation, we have already seen the `RasterCanvas` for outputs in text mode, meaning that only a grid of dots in braille cells is available as output medium. Another type of canvas is the `PlotCanvas`, for outputs in floating dot mode, meaning that the embossing device expects a set of points with specified coordinates, with a much higher localization precision. The `PlotCanvas` however was not part of my task.
@@ -740,13 +742,52 @@ Linear Mapping: The pixel position of the original image is linearly mapped to t
 }
 ```
 
-Here is an example of an input image and the generated tactile output. The brightness threshold was set to 80 for this example.
+Here is an example of an example input image and the generated tactile output on an A4 page. The brightness threshold was set to 80 for this example, preventOverStretch and preserveAspectRatio were activated.
 
+![test](/uploads/c15b2e0e1319cc0c5792085210a3f4fa/test.png)
+![result](/uploads/72a0e702c7efcdf3bf546308109ba9c4/result.PNG)
 
+The rendering system can be found in the package `brailleplot.rendering`.
 
 # Generation of Braille Bar Charts
 
-... algorithm description
+The core functionality of the brailleplot application is the generation of tactile diagrams that can be printed on standard braille embosser devices. My task was to design a solution applicable for the text mode for the specific diagram type of bar charts.
+
+The solution consists of a rasterizer class called `BarChartRasterizer`. The code of the implementation is quite large, therefore I will describe the functionality here in an abstract way.
+
+The rasterizer must comply with the rules known from the conceptual design. It also has to obey the user-defineable parameters specified in the configuration system.
+
+The interface of the BarChartRasterizer is the following:
+
+`BarChartRasterizer::rasterize(CategoricalBarChart, RasterCanvas)`
+
+It is registered as the default rasterizing strategy for all rendereable objects of type `CategoricalBarChart` in the `MasterRenderer`s default rendering base.
+
+Whenever it is invoked by the rendering system, it will read the parameters from the configurations namespace `representation.rasterize.barChart` and create the bar chart representation in three phases:
+
+## Layout phase
+
+This phase is basically used to divide the available area into smaller subareas for the different chart elements.
+
+1. The canvas `cellRectangle` is queried.
+2. The title height is calculated and cropped from the `cellRectangle` top. An Exception is thrown when it exceeds the maximum height.
+3. The title padding is cropped from the `cellRectangle` top.
+4. One line is cropped from the `cellRectangle` top for the y-axis caption.
+5. One line is cropped from the `cellRectangle` bottom for the x-axis caption.
+6. Two more lines are cropped from the `cellRectangle` bottom for the x-axis.
+7. The required amount of columns for the bar group captions is cropped from the `cellRectangle` left.
+8. The caption padding is cropped from the `cellRectangle` left.
+9. One line is cropped from the `cellRectangle` left for the y-axis.
+10. From the remaining rectangles width the amount of available distinguishable units is calculated and the value range of the chart is divided by the units and corrected to be of some useful ratio. This calculated unit size is the range between two axis tickmarks.
+11. From the remaining rectangles height and the total amount of bars and groups in the diagram data, the bar thickness is calculated: [How this is done, is described here.](Implementation#calculating-the-bar-thickness)
+
+## Chart rasterizing phase
+
+This phase is used to draw every element of the chart onto it's previously calculated area in the chart.
+
+
+
+## Legend rasterizing phase
 
 # Axis Rasterizer
 
