@@ -799,11 +799,11 @@ The last phase is used to create a legend for the chart. This is done with the `
 
 # Axis Rasterizer
 
-... only short description
+I implemented a very simple rasterizer for axes in a class called `LinearMappingAxisRasterizer`. It works on the dot positions of the braille grid, without caring about different distances between dots, characters or lines. The axis is essentially created by drawing a vertical or horizontal solid line inside a boundary rectangle around a given origin coordinate and drawing tickmarks of specified size with a given step width. The caller can pass a string list containing the tick labels. The axis rasterizer will start drawing the labels at the origin (sting list index = 0) with the `LibLouisBrailleTextRasterizer` and will then succesively try to draw the neighbouring labels. When there is not enough space for the text, the label will be skipped.
 
 # Legend Rasterizer
 
-... only short description
+same.
 
 # GuiSvgPlotIntegration
 
