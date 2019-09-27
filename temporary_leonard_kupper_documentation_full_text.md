@@ -466,7 +466,16 @@ Whenever a new feature is added to the software it can define its configurable p
 
 The Configurable objects are created on program startup from the default and the user-defined config file. The parameters themselves can then be queried from any Configurable at any point in the program flow. For example, an algorithm generating a bar chart by rasterizing it onto a grid might be doing the following:
 
-... code example
+```
+        // ...
+        mMaxBarThicknessCells = canvas.getRepresentation().getProperty("rasterize.barChart.maxBarThickness").toInt();
+        mMinBarThicknessCells = canvas.getRepresentation().getProperty("rasterize.barChart.minBarThickness").toInt();
+
+        mTitlePaddingCells = canvas.getRepresentation().getProperty("rasterize.barChart.padding.title").toInt();
+        mCaptionPaddingCells = canvas.getRepresentation().getProperty("rasterize.barChart.padding.caption").toInt();
+        nonexistentDataText = canvas.getRepresentation().getProperty("general.nonexistentDataText").toString();
+        // ...
+```
 
 As can be seen, the Configurable features methods to convert the internal value to the required data type. The caller has the responsibility to choose a data type that fits the valid value range of the property.
 
@@ -560,6 +569,8 @@ The following description is meant to help understanding what is happening when 
 3. The `RenderingBase` will call the concrete algorithm, supplying it with the `Renderable` and the `RasterCanvas`. The algorithm creates a representation of the given renderable object on the canvas and returns.
 4. The MasterRenderer passes the canvas object now containing the finished tactile result back to the caller.
 
+Also take a look at the sequence diagram displayed in the next section for a description of the steps that are taken when the MasterRenderer is being set up and a rasterizer job is started.
+
 ### Rasterizer
 
 The algorithms that rasterize a specific renderable object onto a RasterCanvas are implementations of the generic functional interface `Rasterizer<T extends Renderable>`. It is consisting of one method:
@@ -580,6 +591,10 @@ As you can see, there are concrete implementations called `FunctionalRenderingBa
 This second class diagram shows a more detailed view of the rasterizer system. You can see that there are many implementations of concrete rasterizer algorithms for different types of renderable objects:
 
 ![rendering_detail.svg](uploads/a5c9fa84a7de13a68d7c2d4d65dd0941/rendering_detail.svg)
+
+The following sequence diagram shows the typical sequence of steps that are gone through by the application when setting up the MasterRenderer and starting a rasterizer job:
+
+![rendering_sequence.svg](/uploads/fdb84fea6da01db2d6c1171879607a55/rendering_sequence.svg)
 
 ### Simple Example and Extendability Showcase: An Image Rasterizer
 
