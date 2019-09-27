@@ -594,7 +594,7 @@ This second class diagram shows a more detailed view of the rasterizer system. Y
 
 The following sequence diagram shows the typical sequence of steps that are gone through by the application when setting up the MasterRenderer and starting a rasterizer job:
 
-![rendering_sequence.svg](/uploads/fdb84fea6da01db2d6c1171879607a55/rendering_sequence.svg)
+![rendering_sequence](/uploads/3de6d145d3e80f728ef5abb44486f803/rendering_sequence.png)
 
 ### Simple Example and Extendability Showcase: An Image Rasterizer
 
