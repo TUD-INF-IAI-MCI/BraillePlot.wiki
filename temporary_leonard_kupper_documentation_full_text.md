@@ -724,7 +724,8 @@ Linear Mapping: The pixel position of the original image is linearly mapped to t
     }
 
     private void quantifiedPositionMapping(final BufferedImage imgBuf, final RasterCanvas canvas) {
-        // ... please take a look at the brailleplot source code and the explanations there ...
+        // ... please take a look at the brailleplot source code and the explanations there 
+        //     for the implementation of this alternative method ...
     }
 
     private int toGrayScaleValue(final int rgb) {
@@ -739,9 +740,9 @@ Linear Mapping: The pixel position of the original image is linearly mapped to t
 }
 ```
 
-### What about Plotting
+Here is an example of an input image and the generated tactile output. The brightness threshold was set to 80 for this example.
 
-... explain separation of both concept, but parallel structures
+
 
 # Generation of Braille Bar Charts
 
