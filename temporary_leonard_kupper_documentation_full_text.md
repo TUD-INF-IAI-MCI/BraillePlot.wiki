@@ -1,3 +1,5 @@
+*Assembled documentation for work done by Lenonard Kupper in the brailleplot project.*
+
 # Conceptual Design
 
 ## General considerations
@@ -27,14 +29,9 @@ The main consequences are:
 Known guidelines
 ----------------
 
-The following papers and guidelines have been taken into account for this concept:
+A complete list of criteria for tactile diagrams that are partially derived from general criteria regarding tactile graphics is given in reference [2]. In the following, the given definitions from this list are applied under the previously identified differences when using braille embossing instead of tactile printing. Most guidelines can be directly applied to our use case, but there are some specific particularities.
 
-- Engel, C. Kriterien zur Erstellung taktiler Diagramme und Diagrammbeschreibungen. [online] Available at: https://tu-dresden.de/ing/informatik/ai/mci/forschung/forschungsgebiete/mosaik-zugaengliche-grafiken-fuer-und-von-blinden-nutzern [Accessed 16.05.2019].
-- Prescher, D. and Bornschein, J. (2016). Richtlinien zur Umsetzung taktiler Grafiken. [online] Available at: http://www.qucosa.de/fileadmin/data/qucosa/documents/19616/PDF_A_1b_Richtlinien_TaktileGrafiken_accessible.pdf [Accessed 17.05.2019].
-
-A complete list of criteria for tactile diagrams that are partially derived from general criteria regarding tactile graphics is given in 'Kriterien zur Erstellung taktiler Diagramme und Diagrammbeschreibungen.'. (Engel, C.) In the following, the given definitions from this list are applied under the previously identified differences when using braille embossing instead of tactile printing. Most guidelines can be directly applied to our use case, but there are some specific particularities.
-
-The dot spacing has an impact on the maximum resolution, thicknesses and lengths. For the following list, the 6-dot braille ANSI standard ('American National Standard: Accessible and Usable Buildings and Facilities: 2003: Standard and Commentary. ICC/ANSI A117.1-2003. P151-163.', https://codes.iccsafe.org/content/ICCA117_12003/chapter-7-communication-elements-and-features#ICCA117.1_2003_Ch07_Sec703) is assumed, but on an equidistant grid. This means that between all neighboring dots a vertical and horizontal distance of 2.5mm from center to center is assumed. Dots have a diameter of 1.5mm. There are no additional distances between symbols and lines.
+The dot spacing has an impact on the maximum resolution, thicknesses and lengths. For the following list, the 6-dot braille ANSI standard [4] is assumed, but on an equidistant grid. This means that between all neighboring dots a vertical and horizontal distance of 2.5mm from center to center is assumed. Dots have a diameter of 1.5mm. There are no additional distances between symbols and lines.
 
 | Element | Description | Braille particularities |
 | ------- | ----------- | ----------------------- |
@@ -77,7 +74,7 @@ Taking the low resolution of the grid into account, it becomes clear, that thick
 
 ### Textures
 
-A set of basic recommended textures for tactile graphics (Prescher, D. and Bornschein, J., 2016) has been applied to the dot grid in the example below, by filling a 10 by 10 square (2.4cm sidelength) with the respective texture. The exact pattern spacings had to be manipulated partially, because of the lower resolution. From left to right, the depicted textures in the upper row are called 'full_pattern', 'horizontal_line', 'vertical_line', 'diagonal_line1' and 'diagonal_line2'. The lower row shows the textures 'dashed_lines', 'grid_pattern', 'dotted_pattern', 'stair_pattern' and an empty box for comparison.
+A set of basic recommended textures for tactile graphics [1] has been applied to the dot grid in the example below, by filling a 10 by 10 square (2.4cm sidelength) with the respective texture. The exact pattern spacings had to be manipulated partially, because of the lower resolution. From left to right, the depicted textures in the upper row are called 'full_pattern', 'horizontal_line', 'vertical_line', 'diagonal_line1' and 'diagonal_line2'. The lower row shows the textures 'dashed_lines', 'grid_pattern', 'dotted_pattern', 'stair_pattern' and an empty box for comparison.
 
 ![Braille textures](uploads/34f08c85d60fec2ab8717b1fb0252106/textures.PNG)
 
@@ -305,13 +302,13 @@ When comparing the results in the table above, the layout of horizontal bars on 
 
 ### Complex bar charts
 
-When it comes to displaying multiple sets of data in a single bar chart, there is the possibility to group the bars into categories or to stack them. However, stacked bar charts will not be discussed further or implemented, since they tend not to be well known amongst visually impaired users. In a recent evaluation conducted with a wide heterogenous set of 48 participants, "most participants were unfamiliar with stacked bars (69%). [...] The meaning of stacked bar charts can be misunderstood. Participants reported high mental effort when analysing data in stacked bar charts." (Engel & Weber, 2019: 13)
+When it comes to displaying multiple sets of data in a single bar chart, there is the possibility to group the bars into categories or to stack them. However, stacked bar charts will not be discussed further or implemented, since they tend not to be well known amongst visually impaired users. In a recent evaluation conducted with a wide heterogenous set of 48 participants, "most participants were unfamiliar with stacked bars (69%). [...] The meaning of stacked bar charts can be misunderstood. Participants reported high mental effort when analysing data in stacked bar charts." [3](p.13)
 
 ### Bar width
 
-The width of the generated bars is mostly dependend on the overall available space and the distance between bars. When using textured bars, wider bars are considered more readable for the majority of visually impaired users as shown by (Engel & Weber, 2019: 13). Any implementation creating a braille version bar chart should therefore choose the maximum possible bar width. Since some users may disagree and to prevent *very wide* bars, a user defined limit should still be possible to apply.
+The width of the generated bars is mostly dependend on the overall available space and the distance between bars. When using textured bars, wider bars are considered more readable for the majority of visually impaired users as shown by [3](p.13). Any implementation creating a braille version bar chart should therefore choose the maximum possible bar width. Since some users may disagree and to prevent *very wide* bars, a user defined limit should still be possible to apply.
 
-Engel & Weber (2019) also presented the importance of the bar distance for the chart readability. Because of this, the user should also be able to define the distances between groups of bars and bars inside a group.
+In reference [3] also presents the importance of the bar distance for the chart readability. Because of this, the user should also be able to define the distances between groups of bars and bars inside a group.
 
 # Software Design
 
@@ -1027,3 +1024,14 @@ brailleplot_no_action=Not possible. No output action selected.
 brailleplot_no_output_generated=No file or print job will be created.
 brailleplot_please_select_action=Please select at least one output action.
 ```
+
+
+# References
+
+[1] Prescher, D. and Bornschein, J. (2016) ‘Richtlinien zur Umsetzung taktiler Grafiken’. Available at: http://nbn-resolving.de/urn:nbn:de:bsz:14-qucosa-196167.
+
+[2] Engel, C. (2019) ‘Kriterien zur Erstellung taktiler Diagramme und Diagrammbeschreibungen’.
+
+[3] Engel, Christin & Weber, Gerhard. (2019). User Study: A Detailed View on the Effectiveness and Design of Tactile Charts. 10.1007/978-3-030-29381-9_5.
+
+[4] American National Standard: Accessible and Usable Buildings and Facilities: 2003: Standard and Commentary. ICC/ANSI A117.1-2003. (2003). Available at: https://codes.iccsafe.org/content/ICCA117_12003/chapter-7-communication-elements-and-features#ICCA117.1_2003_Ch07_Sec703 (Accessed: 20 May 2019).
