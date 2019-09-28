@@ -13,16 +13,16 @@ Main differences
 
 The usage of braille embossers instead of tactile printers introduces some differences that have an impact on the design of diagrams (and graphics in general), some depending on the embossers abilities:
 
-- reduced resolution
-- no equidistant grid
-- no different intensity levels
-- smaller print area
+* reduced resolution
+* no equidistant grid
+* no different intensity levels
+* smaller print area
 
 The main consequences are:
 
-- lower information density (e.g. fewer diagram elements)
-- fewer styling options (textures, line-thickness, ...)
-- less overall space
+* lower information density (e.g. fewer diagram elements)
+* fewer styling options (textures, line-thickness, ...)
+* less overall space
 
 Known guidelines
 ----------------
@@ -65,6 +65,8 @@ The dot spacing has an impact on the maximum resolution, thicknesses and lengths
 Design options
 --------------
 
+Depictions of tactile structures on a braille grid in this chapter were generated using a software called 'QuickTac' by Duxbury Systems.
+
 ### Line styles
 
 The following example shows simple different line styles that are realized with dots on an equidistant grid. The lines differ in thickness from 1 to 3 dots (1.5mm - 6.5mm) and each thickness is depicted as solid, dotted and dashed variant.
@@ -90,9 +92,7 @@ State of the Braille Embosser Art
 
 ### Embossers
 
-Explain what a braille embosser is and how it is different from a tactile printer.
-
-Each embosser comes with its own set of features depending on the manufacturer and model. Still, three general modes of operation can be distinguished.
+There are different manufacturers and available models in the market of end user embosser devices. Each embosser devices comes with its own set of features depending on the manufacturer and model. In the course of our project, we had access to the models "Index Everest-D V4" and "Index Basic-D", both from the manufacturer "Index Braille". The newer model (Everest-D V4), offered three general modes of operation, which we used as a reference for typically distinguishable modes of output creation by a commercial embosser device.
 
 ### Modes of operation
 
@@ -109,7 +109,6 @@ Typically the embosser settings can be adjusted directly via this text interface
 - line distance
 
 Models with even more sophisticated control sequences allow to change the context of the input interpretation by entering a different operational mode.
-(Give examples control sequences: Everest and Basic D; cite manual)
 
 ##### Graphics Mode
 
@@ -129,8 +128,6 @@ Similar to the graphics mode, this mode is also entered by sending a specific co
 
 The existence of different operational modes deeply impacts the design of concepts and software in this project. It means, that there is no way to build a single concept or a single implementation that will give optimal results on every embosser. It is however possible to design a single basic concept and implementation that may not be giving optimal results, but will be working on every embosser. By keeping an extendable software design, better results can be achieved on specific models by futher specialization. This principle of an generalized extendable approach should be a guideline for the whole conceptual design and software design.
 
-It can be achieved by designing a basic solution under the assumption that only an unevenly spaced grid comprised of braille characters and lines (text mode operation) is available and the subsequent specialization towards an equidistant grid of arbitrary resolution.
-
 Concept prototypes
 ------------------
 
@@ -145,7 +142,7 @@ The following prototypes are designed under the criteria from the previous list.
 Since this work is about creating a software which is able to display a variety of diagrams via braille embossing and it is required to be extendable, a general approach to the conversion of diagram data in some form into a printable text output - such that it can be directly sent to an embosser - is needed.
 
 This requires a well-defined pipeline describing in which formats data will enter the system, which steps of processing it will undergo and in which formats it can be exported.
-In the chapter [Software Design](Software-Design) an overview on this pipeline is given.
+In the wiki page [Software Design](Software-Design) an overview on this pipeline is given.
 
 To keep this chapter purely about the conceptual part, a short analysis will be done to differentiate the various elements of the braille diagrams and in which group each element belongs: shared reusable elements or diagram type specific ones. It is also important to keep in mind that while this text will only deal with the implementation of three diagram types - namely line diagram, bar chart and scatter plot - a main goal is to keep the software extendable for all sorts of diagrams.
 
@@ -180,13 +177,13 @@ The uniform texture is basically a simple line pattern, either horizontal or ver
 
 The uniform texture can be applied as long as the spacing between the axis divisions (tickmarks) is an even number of (at least 4) dots. The texture is applied by aligning the solid lines with the tickmarks. In this way, the texture allows to distinguish between whole and half unit steps.
 
-### Basic bar chart prototype
+### First experiment for bar depiction
 
-All depictions of the bar chart prototypes are generated using a software called 'QuickTac' by Duxbury Systems.
+This example shows how the bars of a bar chart could be mapped onto a grid with low resolution:
 
-![bar_charts_landscape](/uploads/1f22e924a5967161e15cf44fe2c7f68d/bar_charts_landscape.png)
+![bar_charts_landscape](/uploads/83e5bf25d5ca07dc62efb835e3875727/bar_charts_landscape.png)
 
-The given prototype shows a bar chart with uniform textured horizontal bars on an A4 sheet in landscape orientation. Of course, many other chart arrangements with varying advantages and disadvantages are possible.
+The given prototype shows part of bar chart with uniform textured horizontal bars on an A4 sheet in landscape orientation. Of course, many other chart arrangements with varying advantages and disadvantages are possible.
 
 ### Investiagtion of different chart arrangements
 
@@ -212,7 +209,7 @@ Technically the maximum amount of categories with distinct textures is limited b
 The width of bars with distinct texture is assumed to be 9 dots.
 Bars with uniform texture are described by 4 braille characters; horizontal: 5 dots wide, 1 dot spacing; vertical: 13 dots wide, 1 dot spacing.
 The axis units are 4 dots apart.
-Since changes of the resolution change the values linearly, this table can be used to compare the different arrangements.
+Since changes of the resolution change the values linearly, this empirically built table can be used to compare the different arrangements.
 
 <table>
     <thead>
@@ -245,7 +242,7 @@ Since changes of the resolution change the values linearly, this table can be us
             <td>distinct</td>
             <td>105</td>
             <td>56</td>
-            <td>5 (4)</td>
+            <td>5</td>
             <td>26</td>
         </tr>
         <tr>
@@ -260,7 +257,7 @@ Since changes of the resolution change the values linearly, this table can be us
             <td>distinct</td>
             <td>106</td>
             <td>58</td>
-            <td>10 (4)</td>
+            <td>10</td>
             <td>14</td>
         </tr>
         <tr>
@@ -276,7 +273,7 @@ Since changes of the resolution change the values linearly, this table can be us
             <td>distinct</td>
             <td>71</td>
             <td>90</td>
-            <td>8 (4)</td>
+            <td>8</td>
             <td>17</td>
         </tr>
         <tr>
@@ -291,7 +288,7 @@ Since changes of the resolution change the values linearly, this table can be us
             <td>distinct</td>
             <td>72</td>
             <td>92</td>
-            <td>7 (4)</td>
+            <td>7</td>
             <td>23</td>
         </tr>
     </tbody>
@@ -947,7 +944,7 @@ Now that the brailleplot classes are available in GuiSvgPlot, the `SvgOptionsSer
             }
 ```
 
-The concrete implementation of the calls to brailleplot were implemented in a separate new controller called `BraillePlotService`. It can be found in the `apllication.service` package.
+The concrete implementation of the calls to brailleplot were implemented in a separate new controller called `BraillePlotService`. It can be found in the `application.service` package.
 
 The application model in the class `GuiSvgOptions` had to be extended with fields for:
 
