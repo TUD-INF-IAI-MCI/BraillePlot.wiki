@@ -1,4 +1,4 @@
-*Assembled documentation for work done by Lenonard Kupper in the brailleplot project.*
+*Assembled documentation for work done by Leonard Kupper in the brailleplot project.*
 
 # Conceptual Design
 
