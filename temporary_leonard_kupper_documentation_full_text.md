@@ -797,14 +797,24 @@ Whenever a group caption is written in the process, it is added to an explanatio
 
 The last phase is used to create a legend for the chart. This is done with the `LegendRasterizer` which is specifically designed for this purpose. The textures, symbols and their descriptions come from the previously gathered explanation maps.
 
+The following image shows an example of the generated tactile output for a bar chart with 3 categories of each 3 data series on a A4 portrait format. The output consists of two pages. The first (left) page depicts the bar chart, the second (right) page contains the legend.
+
+![result](/uploads/3908923243a51e7a5b22db108561d359/result.PNG)
+
 # Axis Rasterizer
 
-I implemented a very simple rasterizer for axes in a class called `LinearMappingAxisRasterizer`. It works on the dot positions of the braille grid, without caring about different distances between dots, characters or lines. The axis is essentially created by drawing a vertical or horizontal solid line inside a boundary rectangle around a given origin coordinate and drawing tickmarks of specified size with a given step width. The caller can pass a string list containing the tick labels. The axis rasterizer will start drawing the labels at the origin (sting list index = 0) with the `LibLouisBrailleTextRasterizer` and will then succesively try to draw the neighbouring labels. When there is not enough space for the text, the label will be skipped.
+I implemented a very simple rasterizer for axes in a class called `LinearMappingAxisRasterizer` and the according renderable class called `Axis`. It works on the dot positions of the braille grid, without caring about different distances between dots, characters or lines. The axis is essentially created by drawing a vertical or horizontal solid line inside a boundary rectangle around a given origin coordinate and drawing tickmarks of specified size with a given step width. The caller can pass a string list containing the tick labels. The axis rasterizer will start drawing the labels at the origin (sting list index = 0) with the `LibLouisBrailleTextRasterizer` and will then succesively try to draw the neighbouring labels. When there is not enough space for the text, the label will be skipped.
 
 # Legend Rasterizer
 
-I additionally implemented a simple solution for the creation of legends, in a class called `LegendRasterizer`. It basically works by displaying the a title with a prefix "Legende: " and on the following lines it lists explanations  in columns that it is getting from explanation lists which are passed by the caller. The explanation lists can either be of type Map<String,String>, meaning that the first string is some kind of symbol and the second string is a description of that symbol, or of type Map<Texture,String> which is used to explain the meaning of textures.
+I additionally implemented a simple solution for the creation of legends, in a class called `LegendRasterizer` and its according `Legend` renderable. It basically works by displaying the a title with a prefix "Legende: " and on the following lines it lists explanations  in columns that it is getting from explanation lists which are passed by the caller. The explanation lists can either be of type Map<String,String>, meaning that the first string is some kind of symbol and the second string is a description of that symbol, or of type Map<Texture,String> which is used to explain the meaning of textures.
 Each explanation map also has its own headline which is displayed at the beginning of the line before the respective explanation list.
+
+# Texture Rasterizer
+
+For the purpose of filling the bars in grouped bar charts with distinct textures I implemented a specialized `TextureRasterizer`, the according `TexturedArea` renderable class and a container class called `Texture`. To increase the reusability of textures I added support for affine transformations, so that textures can be translated, sheared, scaled and rotated. An example for why this is useful is that textures can be declared in a single orientation (e.g. for vertical bars in a bar chart) and be also used for horizontal bars by simply applying a 90 degree rotation.
+
+Textures represented by a `Texture` object are of generic value type T. For our use case, where we can only set a dot or we don't, the `TexturedArea` renderable ist working with Texture<Boolean> and holds the definitions of available standard textures. Textures can either be declared in code as two dimensional boolean arrays or loaded from an raster graphic image with the method `textureFromImage(final File imageFile)`.
 
 # GuiSvgPlotIntegration
 
