@@ -831,7 +831,7 @@ A minor problem presented itself on the first integration try, which is that the
 
 Our brailleplot application however is completely indepented from SvgPlot and rather serves as alternative plot generation process. So it will be necessary to extend the GuiSvgPlot structure to portray this relation. This will be done by extending the GUI to contain a new selection field for the diagram engine, which can either be "SvgPlot" or "Brailleplot". The field for the output device will be used for the available brailleplot configuration files, which represent real physical embossing devices.
 
-The limitations of the braille plot usecase however will also limit the available options significantly, when brailleplot is used as diagram creation engine. Only a subset of the defined settings and parameters in the GUI can be passed to the application. This limitation of the controller must of course be represented in the GUI view. The resulting changes which were made to the GUI to achieve this are presented in the section [Restrictions](#Restrictions).
+The limitations of the braille plot usecase however will also limit the available options significantly, when brailleplot is used as diagram creation engine. Only a subset of the defined settings and parameters in the GUI can be passed to the application. This limitation of the controller must of course be represented in the GUI view. The resulting changes which were made to the GUI to achieve this are presented in the section [Restrictions](#restrictions).
 
 ## Diagram creation in GuiSvgPlot
 
@@ -946,6 +946,8 @@ Now that the brailleplot classes are available in GuiSvgPlot, the `SvgOptionsSer
                 }
             }
 ```
+
+The concrete implementation of the calls to brailleplot were implemented in a separate new controller called `BraillePlotService`. It can be found in the `apllication.service` package.
 
 The application model in the class `GuiSvgOptions` had to be extended with fields for:
 
