@@ -780,7 +780,7 @@ This phase is used to draw every element of the chart onto it's previously calcu
 2. The y-axis and x-axis are rasterized with the `LinearMappingAxisRasterizer`
 3. The bar groups are rasterized. This is done by successively alternating between **(a)** cropping the bar padding or group padding from the chart area cell rectangles top and drawing the bar borders with the rasterizer default functionality `Rasterizer.drawLine(...)` into the upper and lower ends of the padding and **(b)** cropping the calculated bar thickness from the chart area cell rectangles top and filling it with the n-th texture (n being the position of the data series inside the group), by calling the `TextureRasterizer` and writing the group cation to the left of the y-axis when in the middle of a group.
 
-The length of the bar is calculated by dividing the the specified value in the dataset by the previously calculated unit size (the value range between two tickmarks). The spacing between tickmarks is known and constantly set to 4 dots on the braille grid. (i.e. 2 braille cells)
+The length of the bar is calculated by dividing the specified value in the dataset by the previously calculated unit size (the value range between two tickmarks). The spacing between tickmarks is known and constantly set to 4 dots on the braille grid. (i.e. 2 braille cells)
 
 Whenever a group caption is written in the process, it is added to an explanation map (`Map<String, String>`), with the caption letter as symbol and the real name of the data category as description. In the same way, whenever a texture is encountered for the first time, it is added to another explanation map (`Map<Texture, String>`).
 
@@ -798,8 +798,8 @@ I implemented a very simple rasterizer for axes in a class called `LinearMapping
 
 # Legend Rasterizer
 
-I additionally implemented a simple solution for the creation of legends, in a class called `LegendRasterizer` and its according `Legend` renderable. It basically works by displaying the a title with a prefix "Legende: " and on the following lines it lists explanations  in columns that it is getting from explanation lists which are passed by the caller. The explanation lists can either be of type Map<String,String>, meaning that the first string is some kind of symbol and the second string is a description of that symbol, or of type Map<Texture,String> which is used to explain the meaning of textures.
-Each explanation map also has its own headline which is displayed at the beginning of the line before the respective explanation list.
+I additionally implemented a simple solution for the creation of legends, in a class called `LegendRasterizer` and its according `Legend` renderable. It basically works by displaying the diagram title with a (user-defineable) legend prefix, e.g. "Legende: ", and on the following lines it lists explanations  in columns that it is getting from explanation lists which are passed by the caller. The explanation lists can either be of type Map<String,String>, meaning that the first string is some kind of symbol and the second string is a description of that symbol, or of type Map<Texture,String> which is used to explain the meaning of textures.
+Each explanation map also has its own headline which is displayed at the beginning of the line before the respective explanation list. Textures are listed before alphanumerical symbols, acoording to [2].
 
 # Texture Rasterizer
 
