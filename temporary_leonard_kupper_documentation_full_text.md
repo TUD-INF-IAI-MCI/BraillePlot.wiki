@@ -408,7 +408,7 @@ The following diagrams describe the design of the parser and the internal repres
 
 The class `Configurable` is the abstract superclass for everything that can be associated with user-defineable parameters. In our case these concrete configurable classes are `Printer`, `Representation` and `Format`. If new namespaces are required, for example in the case of an extension done to the software, they can be implemented by extending `Configurable`.
 
-![ConfigRepresentation.svg](/uploads/3913a0a5eab0a1dc2a5295f6adcf88ef/ConfigRepresentation.svg)
+![ConfigRepresentation.svg](/uploads/7d6c9656c00d4b0c75f602c79ce6de5b/ConfigRepresentation.svg)
 
 The cascading feature is implemented by `Configurable`'s fallback member and internal querying behaviour.
 
