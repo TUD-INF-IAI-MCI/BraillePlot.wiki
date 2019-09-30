@@ -109,9 +109,7 @@ Models with even more sophisticated control sequences allow to change the contex
 
 ##### Graphics Mode
 
-This mode is based on a predefined bitmap like equidistant grid. Research suggests that this mode is supported by a multitude of embossers, even older and lower-range price segment models.
-
-This mode of operation is typically entered by sending the respective control sequence to the text interface. The context of the input interpretation is then switched and a 'monochrome' raster image can be sent in the form of a byte stream where each byte encodes eight consecutive dots although there can be exceptions for some specific models.
+This mode is based on a predefined bitmap like equidistant grid. For the Index Everest-D, it can be entered by sending the respective control sequence to the text interface. The context of the input interpretation is then switched and a 'monochrome' raster image can be sent in the form of a byte stream where each byte encodes eight consecutive dots although there can be exceptions for some specific models.
 
 Further settings like the grid spacing can be enabled for this mode.
 
@@ -150,8 +148,7 @@ A lot of known diagram types including their associated legends are potentially 
 - Legend
 
 Other elements seem to be more specifc to the actual diagram type:
-- Curves (line diagrams)
-- Straight Lines (radar charts)
+- Straight Lines (line diagrams, radar charts)
 - Points (scatter plots)
 - Circles (pie charts)
 - Rectangles (box plots, bar charts)
@@ -330,7 +327,7 @@ Criteria that should be considered when comparing the alternatives are:
 - ease of implementing the parsing
 - structural abilities of the format
 
-A problem with using JSON and XML is that they are probably not very readable for all users and that the syntax can easily be broken unintentionally, making the configuration file not parseable if broken. The INI format is a windows specific format with very easy structure, leading to good readability, but ther is no native support for it in Java, which would require the use of a third party library. Java Property Files however can be used to same an equally simple structure with good readability while being natively supported in Java. (`java.util.Properties`). For this reason, it was decided to use this format.
+A problem with using JSON and XML is that they are probably not very readable for all users and that the syntax can easily be broken unintentionally, making the configuration file not parseable if broken. The INI format is a windows specific format with very easy structure, leading to good readability, but ther is no native support for it in Java, which would require the use of a third party library. Java Property Files however can be used to create a similar simple structure with good readability, while also being natively supported in Java. (`java.util.Properties`). For this reason, it was decided to use this format.
 
 The configuration parameters in the Java Property Files will be structured in a tree-like fashion of dot separated different namespaces. The root namespaces are:
 
