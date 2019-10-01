@@ -79,13 +79,15 @@ In the following a table with all available properties is presented. All distanc
 || page.width | non-negative integer | Horizontal page size. | &#10004; | 210
 || page.height | non-negative integer | Vertical page size. | &#10004; | 297
 || margin.[top,left,bottom,right] | non-negative integer | Desired minimum margin from respective page border. (Can have greater size in real output, because it will be a multiple of the cell size.) | &#10004; | 10
+|| ... | ... | ... | ... | ... |
+| representation.[name]. ||||||
 || floatingDot.minBarWidth | non-negative double | The desired minimum bar width for bar charts. | &#10004; | 20
 || floatingDot.maxBarWidth | non-negative double | The desired maximum bar width for bar charts. | &#10004; | 30
 || floatingDot.minBarDist | non-negative double | The desired minimum distance between bars for bar charts. | &#10004; | 10
 || floatingDot.secondAxis | true/false | Decides wether a second y-axis will be plotted on the right side. | &#10004; | true
 || floatingDot.frames | true/false | Decides wether frames should be drawn around data points in line plots. | &#10004; | true
-|| ... | ... | ... | ... | ... |
-
+|| floatingDot.derivation | true/false | Decides wether the axes should be named with numbers or with letter derivations. | &#10004; | true
+|| floatingDot.grid | true/false | Decides wether a grid should be drawn. | &#10004; | true
 
 ## Input Data Parsing
 
