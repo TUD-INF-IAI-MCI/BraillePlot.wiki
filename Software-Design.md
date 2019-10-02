@@ -86,7 +86,7 @@ In the following a table with all available properties is presented. All distanc
 || floatingDot.maxBarWidth | non-negative double | The desired maximum bar width for bar charts. | &#10004; | 30
 || floatingDot.minBarDist | non-negative double | The desired minimum distance between bars for bar charts. | &#10004; | 10
 || floatingDot.secondAxis | true/false | Decides wether a second y-axis should be plotted on the right side for scatter and line plots. | &#10004; | true
-|| floatingDot.frames | true/false | Decides wether frames should be drawn around data points in scatter and line plots. | &#10004; | true
+|| floatingDot.frames | true/false | Decides wether frames should be drawn around data points in scatter and line plots. One frame for each data series. | &#10004; | true
 || floatingDot.derivation | true/false | Decides wether numbered axes should be named with numbers or with letter derivations. | &#10004; | true
 || floatingDot.grid | true/false | Decides wether a grid should be drawn. | &#10004; | true
 || floatingDot.dotFrame | true/false | Decides wether only dot frames should be used for all data series for framed line plots. If floatingDot.frames is true, this attribute takes higher priority. | &#10004; | false
