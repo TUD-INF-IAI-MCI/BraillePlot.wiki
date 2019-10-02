@@ -89,7 +89,7 @@ In the following a table with all available properties is presented. All distanc
 || floatingDot.frames | true/false | Decides wether frames should be drawn around data points in line plots. | &#10004; | true
 || floatingDot.derivation | true/false | Decides wether numbered axes should be named with numbers or with letter derivations. | &#10004; | true
 || floatingDot.grid | true/false | Decides wether a grid should be drawn. | &#10004; | true
-|| floatingDot.pointFrame | true/false | Decides wether only point frames should be used for framed line plots. If floatingDot.frames is true, this attribute takes higher priority. | &#10004; | false
+|| floatingDot.pointFrame | true/false | Decides wether only point frames should be used for all data series for framed line plots. If floatingDot.frames is true, this attribute takes higher priority. | &#10004; | false
 || ... | ... | ... | ... | ... |
 
 ## Input Data Parsing
