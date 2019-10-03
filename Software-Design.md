@@ -79,7 +79,7 @@ In the following a table with all available properties is presented. All distanc
 | format.[name]. ||||||
 || page.width | non-negative integer | Horizontal page size. | &#10004; | 210
 || page.height | non-negative integer | Vertical page size. | &#10004; | 297
-|| margin.[top,left,bottom,right] | non-negative integer | Desired minimum margin from respective page border. (Can have greater size in real output, because it will be a multiple of the cell size.) | &#10004; | 10
+|| margin.[top,left,bottom,right] | non-negative integer | Desired minimum margin from respective page border. (Can have greater size in real output, because it will be a multiple of the cell size.) | &#10004; | 0; left = 5
 || ... | ... | ... | ... | ... |
 | representation.[name]. ||||||
 || floatingDot.minBarWidth | non-negative double | The desired minimum bar width for bar charts. | &#10004; | 20
