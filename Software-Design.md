@@ -89,6 +89,7 @@ In the following a table with all available properties is presented. All distanc
 || floatingDot.derivation | true/false | Decides wether numbered axes should be named with numbers or with letter derivations. | &#10004; | true
 || floatingDot.grid | true/false | Decides wether a grid should be drawn. | &#10004; | true
 || floatingDot.dotFrame | true/false | Decides wether only dot frames should be used for all data series for framed line plots. If floatingDot.frames is true, this attribute takes higher priority. | &#10004; | false
+|| floatingDot.barAccumulation | true/false | Decides wether bar charts should be drawn as stacked bar charts (true) or grouped bar charts (false). | &#10004; | false
 || ... | ... | ... | ... | ... |
 
 ## Input Data Parsing
