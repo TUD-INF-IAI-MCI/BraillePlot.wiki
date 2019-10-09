@@ -6,4 +6,6 @@ We conducted a pilot study with two participants. The following points were ment
 * Rasterizing doesn't provide as much accuracy as plotting.
 * Data points in scatter plots are better perceivable if they are framed.
 * Textures in bar charts might be read as word since the textures consist of letters. A better letter combination should be chosen in order to prevent the urge to read a word.
-* 
+* Lines in line plots should not overlap with data point frames. (E. g. the circle frame should not have a line inside the circle.)
+* Line styles in floating dot area mode might only be distinguishable for experienced users.
+* Grid in floating dot area mode might only be helpful for experienced users.
