@@ -95,7 +95,7 @@ Scatter plots are plotted by adding the points to the diagram and, if desired, p
 Line plots are plotted like scatter plots with additional line plotting between two data points. For this purpose the slope and the y-intercept are calculated. Lines are plotted by taking the x-coordinates between two points and calculating the y-coordinates with y = slope * x + y-intercept.
 Currently three different line styles are supported.
 The full line style corresponds with the dot frame. The dashed line style corresponds with the cross frame. The dotted line style corresponds with the circle frame. This may be changed in LinePlotter in drawLines (line 161). Variable i corresponds to the different frames.
-It is possible to not chose any frame or to chose the dot frame for all data series.
+It is possible for the user to not chose any frame or to chose the dot frame for all data series.
 
 The user can chose wether bar chart data should be plotted as a grouped or a stacked bar chart. Negative values are only supported for grouped bar charts, not for stacked bar charts.
 
