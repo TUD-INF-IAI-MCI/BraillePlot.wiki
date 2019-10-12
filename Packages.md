@@ -2,7 +2,7 @@
 ![PrinterBackend.svg](uploads/0359a1b084241740a97e5afde116a21e/PrinterBackend.svg)
 
 ## Package Overview for brailleparser:
-![brailleparser.svg](uploads/3a379665a1e0d03064baa4f6522e2e20/brailleparser.svg)
+![brailleparser.svg](uploads/66abd2031fbd218077c664ad1fd99129/brailleparser.svg)
 
 ## Package Overview for rendering:
 ![rendering_detail.svg](uploads/a5c9fa84a7de13a68d7c2d4d65dd0941/rendering_detail.svg)
