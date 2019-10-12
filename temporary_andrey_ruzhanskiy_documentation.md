@@ -1,1 +1,1 @@
-TODO: Add content
+*Assembled documentation for work done by Andrey Ruzhanskiy in the brailleplot project.*
