@@ -10,6 +10,7 @@ Navigation
 - ##### [GuiSvgPlot Integration](GuiSvgPlot Integration)
 ### [Software Architecture](Software Architecture) 
 - ##### [Packages](Packages)
+- ##### [Testing](Testing)
 ### [Implementation](Implementation)
 ### [User Study](User Study)
 
