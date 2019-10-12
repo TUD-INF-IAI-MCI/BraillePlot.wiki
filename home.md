@@ -5,6 +5,7 @@ Navigation
 ### [Criteria](Criteria)
 ### [Conceptual design](Conceptual Design)
 - ##### [Bar Charts](Bar-Charts)
+- ##### [Line Charts](Line-Charts)
 ### [Software design](Software Design)
 - ##### [GuiSvgPlot Integration](GuiSvgPlot Integration)
 ### [Software Architecture](Software Architecture) 
