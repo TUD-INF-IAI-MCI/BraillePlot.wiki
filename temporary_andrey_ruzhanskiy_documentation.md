@@ -75,3 +75,12 @@ We conducted a pilot study with two participants. The following points were ment
 
 
 Andrey, Richard
+
+
+# Packages 
+
+## Package Overview for printerbackend:
+![PrinterBackend.svg](uploads/0359a1b084241740a97e5afde116a21e/PrinterBackend.svg)
+
+## Package Overview for brailleparser:
+![brailleparser.svg](uploads/66abd2031fbd218077c664ad1fd99129/brailleparser.svg)
