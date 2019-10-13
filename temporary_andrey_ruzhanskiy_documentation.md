@@ -55,6 +55,9 @@ The heuristics that we choose are the following (with the actual achieved covera
 * LOC Coverage: 80%
 * Class Coverage: 91%
 
+# User Study 
+
+
 We conducted a pilot study with two participants. The following points were mentioned:
 
 * Leaving a margin on the left side of the paper is preferred.
