@@ -265,7 +265,7 @@ If you want to extend the architecture, for example to add support for new filef
         }
     }
 ```
-
+# **Known Issues**
 # **Printer**
 
 ## Not interruptible printjobs 
