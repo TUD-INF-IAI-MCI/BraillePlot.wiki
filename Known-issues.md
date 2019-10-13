@@ -109,4 +109,4 @@ The current workaround is as follows (taken form the App class):
             }
 ```
 
-As you can see, we apply bussy waiting in a new thread which handles the printingjob creation. We cannot attach a eventlistener to the printing state (which would be a for more preferred solution) as the firing of these events are missleading (see above issue: Eventlistener for printing is missleadingly called). Therefore, we hope that no printjob will take more thann 100 seconds to finish. 
+As you can see, we apply bussy waiting in a new thread which handles the printingjob creation. We cannot attach a eventlistener to the printing state (which would be a far more preferred solution) as the firing of these events are missleading (see above issue: Eventlistener for printing is missleadingly called). Therefore, we hope that no printjob will take more thann 100 seconds to finish. If someone comes up with a better solution, we are greatly thankful and would implement it.
