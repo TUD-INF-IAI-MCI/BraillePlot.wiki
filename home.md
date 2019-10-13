@@ -13,6 +13,7 @@ Navigation
 - ##### [Testing](Testing)
 ### [Implementation](Implementation)
 ### [User Study](User Study)
+### [Known issues](Known issues)
 
 
 ##### References
