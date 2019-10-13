@@ -20,6 +20,11 @@ The System and Acceptance Tests were done during the final presentation and are 
 
 
 ## **Heuristic**
-The heuristics that we choose are the following (with the actual achieved coverage in percent)
-* LOC Coverage: 80%
-* Class Coverage: 91%
+The heuristics that we choose are the following
+* LOC Coverage
+* Class Coverage
+* Method Coverage
+
+Here an overview with the achieved percentage:
+
+![TestingOverview](uploads/f64760d7d20e3446b64721edf253aba5/TestingOverview.PNG)
