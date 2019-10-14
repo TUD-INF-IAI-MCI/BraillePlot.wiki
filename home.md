@@ -2,6 +2,7 @@ Navigation
 ----------
 
 ### [Basics](Basics)
+### [End User Documentation](EndUserDocumentation)
 ### [Criteria](Criteria)
 ### [Conceptual design](Conceptual Design)
 - ##### [Bar Charts](Bar-Charts)
