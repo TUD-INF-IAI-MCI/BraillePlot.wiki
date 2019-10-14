@@ -7,6 +7,7 @@ Navigation
 ### [Conceptual design](Conceptual Design)
 - ##### [Bar Charts](Bar-Charts)
 - ##### [Line Charts](Line-Charts)
+- ##### [Scatter Plots](Scatter-Plots)
 ### [Software design](Software Design)
 - ##### [GuiSvgPlot Integration](GuiSvgPlot Integration)
 ### [Software Architecture](Software Architecture) 
