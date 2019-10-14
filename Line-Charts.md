@@ -1,3 +1,4 @@
+*Andrey Ruzhanskiy*
 ## **Generel things**
 
 A line chart is a diagram representing a certain change between arbitrary units. Generally, it consists of two interval scaled axis. The important concept behind this diagram is to show a certain change in respect to units and in respect to (maybe) other datasets. It is not intended to show absolute measurements.
