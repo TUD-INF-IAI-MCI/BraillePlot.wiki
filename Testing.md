@@ -1,3 +1,4 @@
+*Andrey Ruzhanskiy*
 ## **Testing approach**
 
 The approach which we took to implement tests was the heuristic and proactive approach.
