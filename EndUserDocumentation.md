@@ -67,6 +67,7 @@ In the following a table with all available properties is presented. All distanc
 || ... | ... | ... | ... | ... |
 
 ## Input Data Files (CSV)
+_Graßnick_
 
 We aim to support the same input data in CSV files as [SVG-Plott](https://gitlab.hrz.tu-chemnitz.de/s9716248--tu-dresden.de/SVG-Plott) does.
 This includes unique csv patterns for:
