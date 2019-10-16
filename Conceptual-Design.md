@@ -85,8 +85,6 @@ The remaining textures are the 'dotted_pattern', 'dashed_lines', 'horizontal_lin
 
 ## Braille Embossers - State of the Art
 
-Explain what a braille embosser is and how it is different from a tactile printer.
-
 Each embosser comes with its own set of features depending on the manufacturer and model. Still, three general modes of operation can be distinguished.
 
 ### Modes of operation
