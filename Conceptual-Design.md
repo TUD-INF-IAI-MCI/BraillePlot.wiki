@@ -40,17 +40,17 @@ The dot spacing has an impact on the maximum resolution, thicknesses and lengths
 | **Axis** |        'continuous' lines | no real continuous line possible
 ||                  requirement for tactile diagrams is minimum thickness of 1 mm | such small resolutions are not possible with braille. Instead, use thickness of 1 dot (1.5mm)
 ||                  axis name (possibly including unit) in braille
-||                  value range divided by tickmarks, values in braille
+||                  value range divided by tick marks, values in braille
 | **Legend** |      on separate sheet | depiction on same sheet mostly impossible because of lack of space
 ||                  repeat diagram title for association
 ||                  label as legend
 ||                  legend symbols left aligned, right-hand captions
 ||                  minimum symbol size: 25mm height x 12.5mm width | corresponds to 10 x 5 dots.
 ||                  symbol group order: area-textures, line-styles, point-symbols, alphabetic keys, numeric keys
-||                  order inside groups corresponding to occurence in reading direction
+||                  order inside groups corresponding to occurrence in reading direction
 ||                  symbols on equivalent scale on both sheets
-| **Gridlines** |   only if necessary for context, with recommended grid size of 20mm | corresponds to 8 dots
-||                  lower resolution than axis tickmarks possible
+| **Grid Lines** |   only if necessary for context, with recommended grid size of 20mm | corresponds to 8 dots
+||                  lower resolution than axis tick marks possible
 ||                  clearly distinguishable from other diagram contents | problem: few line-styles available, consider 'negative' lines
 ||                  grid should be explained in legend
 | **Captions** |    no other captions in diagram area beside from: title, axis names, axis values
@@ -70,11 +70,11 @@ Taking the low resolution of the grid into account, it becomes clear, that thick
 
 ### Textures
 
-A set of basic recommended textures for tactile graphics (Prescher, D. and Bornschein, J., 2016) has been applied to the dot grid in the example below, by filling a 10 by 10 square (2.4cm sidelength) with the respective texture. The exact pattern spacings had to be manipulated partially, because of the lower resolution. From left to right, the depicted textures in the upper row are called 'full_pattern', 'horizontal_line', 'vertical_line', 'diagonal_line1' and 'diagonal_line2'. The lower row shows the textures 'dashed_lines', 'grid_pattern', 'dotted_pattern', 'stair_pattern' and an empty box for comparison.
+A set of basic recommended textures for tactile graphics (Prescher, D. and Bornschein, J., 2016) has been applied to the dot grid in the example below, by filling a 10 by 10 square (2.4cm side length) with the respective texture. The exact pattern spacings had to be manipulated partially, because of the lower resolution. From left to right, the depicted textures in the upper row are called 'full_pattern', 'horizontal_line', 'vertical_line', 'diagonal_line1' and 'diagonal_line2'. The lower row shows the textures 'dashed_lines', 'grid_pattern', 'dotted_pattern', 'stair_pattern' and an empty box for comparison.
 
 ![Braille textures](uploads/34f08c85d60fec2ab8717b1fb0252106/textures.PNG)
 
-The original purpose of the textures - to create distinguishable areas on a tactile graphic - is of course relevant for this specific use case, but it has to be extended further. Since it is hard to add reqular gridlines to a braille diagram, the texture should also be suitable to give an implicit scale, so that the dimensions of a tactile object can also be determined if the object is far from the nearest axis. (For example in a bar chart.)
+The original purpose of the textures - to create distinguishable areas on a tactile graphic - is of course relevant for this specific use case, but it has to be extended further. Since it is hard to add regular grid lines to a braille diagram, the texture should also be suitable to give an implicit scale, so that the dimensions of a tactile object can also be determined if the object is far from the nearest axis. (For example in a bar chart.)
 
 For this purpose, a texture needs to include a distinguishable consistent component, that is orthogonal to the coordinate systems axis and can be aligned with the axis units. For this reason, the full_pattern (no distinguishable components inside), the diagonal_line textures (not orthogonal) as well as the stair_pattern (orthogonal but not consistent) aren't suited.
 
@@ -113,13 +113,13 @@ Further settings like the grid spacing can be enabled for this mode.
 
 #### Floating Dot Mode
 
-The floating dot mode works by defining single dots inside a two-dimensional cartesian coordinate system. While in the graphics mode the sent input respresents the states of dots with predefined positions, in this mode the input represents the positions of dots with a predefined state (active). Dot positions in this mode are basically not bound to any grid at all, aside from the minimum technical resolution of the embossing hardware, which for example is around 50 micrometers for the Index Everest-D V4.
+The floating dot mode works by defining single dots inside a two-dimensional cartesian coordinate system. While in the graphics mode the sent input represents the states of dots with predefined positions, in this mode the input represents the positions of dots with a predefined state (active). Dot positions in this mode are basically not bound to any grid at all, aside from the minimum technical resolution of the embossing hardware, which for example is around 50 micrometers for the Index Everest-D V4.
 
 Similar to the graphics mode, this mode is also entered by sending a specific control sequence. The input must be an ASCII formatted list of points in the coordinate system although there can be exceptions for some specific models. Again, further special settings can be applied.
 
 ### Consequences
 
-The existence of different operational modes deeply impacts the design of concepts and software in this project. It means, that there is no way to build a single concept or a single implementation that will give optimal results on every embosser. It is however possible to design a single basic concept and implementation that may not be giving optimal results, but will be working on every embosser. By keeping an extendable software design, better results can be achieved on specific models by futher specialization. This principle of an generalized extendable approach should be a guideline for the whole conceptual design and software design.
+The existence of different operational modes deeply impacts the design of concepts and software in this project. It means, that there is no way to build a single concept or a single implementation that will give optimal results on every embosser. It is however possible to design a single basic concept and implementation that may not be giving optimal results, but will be working on every embosser. By keeping an extendable software design, better results can be achieved on specific models by further specialization. This principle of an generalized extendable approach should be a guideline for the whole conceptual design and software design.
 
 It can be achieved by designing a basic solution under the assumption that only an unevenly spaced grid comprised of braille characters and lines (text mode operation) is available and the subsequent specialization towards an equidistant grid of arbitrary resolution.
 
@@ -140,12 +140,12 @@ In the chapter [Software Design](Software-Design) an overview on this pipeline i
 
 To keep this chapter purely about the conceptual part, a short analysis will be done to differentiate the various elements of the braille diagrams and in which group each element belongs: shared reusable elements or diagram type specific ones. It is also important to keep in mind that while this text will only deal with the implementation of three diagram types - namely line diagram, bar chart and scatter plot - a main goal is to keep the software extendable for all sorts of diagrams.
 
-A lot of known diagram types including their associated legends are potentially using the following elements indepent from the actual diagram type:
+A lot of known diagram types including their associated legends are potentially using the following elements independent from the actual diagram type:
 - Texts (e.g. for titles, captions, explanation texts)
 - Textures (e.g. in bar charts, pie charts)
 - Axes (e.g. in line diagrams, scatter plots)
 
-Other elements seem to be more specifc to the actual diagram type:
+Other elements seem to be more specific to the actual diagram type:
 - Curves (line diagrams)
 - Straight Lines (radar charts)
 - Points (scatter plots)
