@@ -1,3 +1,4 @@
+# Conceptual Design
 
 A lot of research has been done on tactile graphics and the subcategory tactile diagrams.
 
@@ -5,8 +6,7 @@ The main idea behind this projects concept is the translation of diagrams into a
 
 Similar projects have already been done but most focus on the braille based representation of graphics in a way equivalent to ASCII art and there is not nearly as much information about the criteria for 'good' braille diagrams, as there is for tactile diagrams. So the simplest approach seems to be taking the existing guidelines regarding the creation of tactile diagrams and applying them on braille diagrams. Before this can be done, the main differences between regular tactile printing and braille embossing have to be identified.
 
-Main differences
-----------------
+## Main differences of different embosser types
 
 The usage of braille embossers instead of tactile printers introduces some differences that have an impact on the design of diagrams (and graphics in general), some depending on the embossers abilities:
 
@@ -21,8 +21,7 @@ The main consequences are:
 - fewer styling options (textures, line-thickness, ...)
 - less overall space
 
-Known guidelines
-----------------
+## Known guidelines
 
 The following papers and guidelines have been taken into account for this concept:
 
@@ -59,8 +58,7 @@ The dot spacing has an impact on the maximum resolution, thicknesses and lengths
 | **Annotations** | describe context, remarks and adaptions of the diagram | same space problem as with legend, consider placing annotations on separate sheet or maybe on legend sheet if possible.
 
 
-Design options
---------------
+## Design options
 
 ### Line styles
 
@@ -82,10 +80,7 @@ For this purpose, a texture needs to include a distinguishable consistent compon
 
 The remaining textures are the 'dotted_pattern', 'dashed_lines', 'horizontal_line' or rather 'vertical_line' - depending on the orientation of the measured dimension - as well as the 'grid_pattern' which is 90 degree rotationally symmetric and can 'measure' both dimensions at once, since it is essentially a regular grid line.
 
-State of the Braille Embosser Art
----------------------------------
-
-### Embossers
+## Braille Embossers - State of the Art
 
 Explain what a braille embosser is and how it is different from a tactile printer.
 
@@ -93,7 +88,7 @@ Each embosser comes with its own set of features depending on the manufacturer a
 
 ### Modes of operation
 
-##### Text Mode
+#### Text Mode
 
 The text mode is the most basic and least powerful way to operate an embosser. It is however the only mode that can be safely assumed to be supported by every braille embosser and therefor of great importance for the design of concrete diagram prototypes.
 
@@ -108,7 +103,7 @@ Typically the embosser settings can be adjusted directly via this text interface
 Models with even more sophisticated control sequences allow to change the context of the input interpretation by entering a different operational mode.
 (Give examples control sequences: Everest and Basic D; cite manual)
 
-##### Graphics Mode
+#### Graphics Mode
 
 This mode is based on a predefined bitmap like equidistant grid. Research suggests that this mode is supported by a multitude of embossers, even older and lower-range price segment models.
 
@@ -116,7 +111,7 @@ This mode of operation is typically entered by sending the respective control se
 
 Further settings like the grid spacing can be enabled for this mode.
 
-##### Floating Dot Mode
+#### Floating Dot Mode
 
 The floating dot mode works by defining single dots inside a two-dimensional cartesian coordinate system. While in the graphics mode the sent input respresents the states of dots with predefined positions, in this mode the input represents the positions of dots with a predefined state (active). Dot positions in this mode are basically not bound to any grid at all, aside from the minimum technical resolution of the embossing hardware, which for example is around 50 micrometers for the Index Everest-D V4.
 
@@ -128,8 +123,7 @@ The existence of different operational modes deeply impacts the design of concep
 
 It can be achieved by designing a basic solution under the assumption that only an unevenly spaced grid comprised of braille characters and lines (text mode operation) is available and the subsequent specialization towards an equidistant grid of arbitrary resolution.
 
-Concept prototypes
-------------------
+## Concept prototypes
 
 In this chapter a general approach towards concrete prototypes of braille-embossable diagrams is used. The basic elements that are relevant for the prototype designs are the previously derived guidelines, known line styles and textures and of course the three identified printing modes.
 
@@ -160,26 +154,14 @@ Other elements seem to be more specifc to the actual diagram type:
 
 This means that the reusable elements texts, axes and textures should be developed in their own concepts, such that the 'higher-level' concepts for specific diagram types can then include them in an efficient way.
 
-### [Bar Charts](Bar-Charts)
+### Bar Charts
+
+See [Bar Charts](Bar-Charts).
 
 ### Line charts
 
-Key Points:
-* which axis sclaing should be used? Possible are:
-  * Scaling for each data point. Drawback: 
-    * could be non uniform in itself, for example 1, 2, 3.5, 10
-    * could be non uniform with more than one line, for example 
-      * a: 1, 2, 3
-      * b: 1.5, 2.5, 3.5 
-  * Try to scale it so that each datapoint is as near as possible to the axis scale. Drawbacks:
-    * Outliers could stretch the whole plot unnecessary, especially for more than one line.
-  * Scaling according to the value range. Possible approaches are: 
-    * Dividing by the number of datapoints. Drawback: If a dataset is large, the plot gets messy
-    * Dividing, so that a minimum spacing is guaranteed.
-* Y scaling: https://callingbullshit.org/tools/tools_misleading_axes.html Scale so that the lowest datapoint, representing in a line is ~ 5 ticks above the minimum on the axis (not zero!). The same for the biggest datapoint.
-
-
-
-
+See [Line Charts](Line-Charts).
 
 ### Scatter plots
+
+See [Scatter Plots](Scatter-Plots).
