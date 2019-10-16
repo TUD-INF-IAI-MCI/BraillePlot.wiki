@@ -87,10 +87,16 @@ Because of the limited space, I decided to move the actual values at the tick ma
 ## Title
 
 The title is generated separately for each document by concatenating the argument of the `title` command line parameter with a separator sign and the name of the current data set: `${title}-${data_set_name}`.
+This way, the separate documents of one print job can be easily matched together afterwards.
 
 ## Legend
 
 ![scatterplot_example_legend](img/ScatterPlot_example_legend.svg)
+
+The legend reuses the title of the global title (`title` cli parameter) so that the actual diagram documents can be matched to their according legend: `Legende ${title}`.
+
+Beneath the title, the names for the axis are listed.  
+Following the axis names, the values for the labels on the tick marks for the axis are itemized in two columns - one for the x and one for the y axis.
 
 ## References
 [1] Engel, C: Kriterien zur Erstellung taktiler Diagramme und Diagrammbeschreibungen. Technische Universität Dresden, Professur Mensch-Computer Interaktion.
