@@ -1,4 +1,5 @@
 # Conceptual Design
+_Kupper_
 
 A lot of research has been done on tactile graphics and the subcategory tactile diagrams.
 
