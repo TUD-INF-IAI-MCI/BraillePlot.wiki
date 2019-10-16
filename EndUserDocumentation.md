@@ -203,4 +203,4 @@ At the moment of writing, the following patterns are supported:
 ### Global rules for all CSV patterns
   * Each column has to be separated by the `,` character
   * Values need to be of numerical type
-  * Fractional rational numbers (e.g. a float), to be escaped by placing the `"` character at the beginning and and on the end of that number (e.g. `"3,5"`)
+  * Fractional rational numbers, e.g. floats, have to be escaped by placing the `"` character at the beginning and and on the end of that number (e.g. `"3,5"`)
