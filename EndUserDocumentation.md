@@ -70,7 +70,7 @@ In the following, there parameters will be described in detail.
 |f|format|&#10004;|&#10006;|The name of the format to use. Must be defined in the format configuration (see [Configuration Files](#configuration-files)). Defaults to `A4`.|
 |h|help|&#10006;|&#10006;|Print the included program usage information and terminate the program.|
 |i|inhibit-print|&#10006;|&#10006;|Do not send any data to the embosser. Can be used for test runs when only creating previews via `--svg-export` or `--byte-dump`.|
-|l|log-level|&#10004;|&#10006;|Set the logging level of the application. Possible values in increasing verbosity are: `Off`, `Error`, `Warn`, `Debug`, `Trace`, `All`. Defaults to `Info`.|
+|l|log-level|&#10004;|&#10006;|Set the logging level of the application. Possible values in increasing verbosity are: `Off`, `Error`, `Warn`, `Info`, `Debug`, `Trace`, `All`. Defaults to `Info`.|
 |npw|no-print-workaround|&#10006;|&#10006;|Do not use the implemented workaround on GNU/Linux and MacOS. As currently there are some internal problems when sending multiple large documents to the embosser, the workaround includes a forced waiting time of 100 seconds between sending each page to the embosser. Disable at own risk, documents may be malformatted.|
 |p|printer-config-path|&#10004;|&#10004;|The path to the root configuration file (see [Configuration Files](#configuration-files)).|
 |s|svg-export|&#10004;|&#10006;|Export a [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics) based preview of the final embosser output. For each result page, a separate file with the name `${arg}_000.svg` to `${arg}_n.svg` will be created, where n is the number of result pages.|
