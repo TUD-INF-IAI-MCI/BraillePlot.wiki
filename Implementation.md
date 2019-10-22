@@ -1,6 +1,7 @@
 # Implementation
 
 ## Grouped Bar Charts
+_Kupper_
 
 ### Chart Layout
 
