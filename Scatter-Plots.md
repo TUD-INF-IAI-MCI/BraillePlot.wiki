@@ -1,7 +1,7 @@
 # Scatter Plots - Conceptual Design
 _Graßnick_
 
-This document describes the conceptual ideas behind the implementation of the [ScatterplotRasterizer](https://gitlab.hrz.tu-chemnitz.de/s9444737--tu-dresden.de/brailleplot/blob/master/src/main/java/de/tudresden/inf/mci/brailleplot/rendering/ScatterPlotRasterizer.java).
+This document describes the conceptual ideas behind the implementation of the [ScatterplotRasterizer](../blob/master/src/main/java/de/tudresden/inf/mci/brailleplot/rendering/ScatterPlotRasterizer.java).
 
 ## Layout
 ![scatterplot_layout](img/ScatterPlot_layout.svg)
