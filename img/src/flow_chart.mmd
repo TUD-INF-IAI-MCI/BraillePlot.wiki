@@ -1,0 +1,10 @@
+graph LR;
+csv[CSV data] -- csvparser --> csvout[datacontainer, diagrams];
+csvout --> rendering((rendering));
+rendering --> renderout[printabledata, layout];
+renderout --> printerbackend((printerbackend));
+printerbackend --> printerbytes[raw bytes for printer];
+renderout-- svgexporter --> svg[SVG preview];
+config[configuration files] -- configparser --> rendering;
+embossertable[character conversion table for embosser] -- brailleparser --> printerbackend;
+liblouistables[liblouis translation tables] --> rendering;
