@@ -28,19 +28,7 @@ In the following, an exemplary comparison of different arrangements and their im
 
 The arrangement of a bar chart depends on three relevant properties, while charts with vertically oriented bars are sometimes called line charts instead of bar charts. This will be ignored for the sake of simplicity:
 
-```mermaid
-graph TD;
-  bar_chart-->orientation;
-  bar_chart-->direction;
-  bar_chart-->textures;
-  orientation-->landscape;
-  orientation-->portrait;
-  direction-->vertical;
-  direction-->horizontal;
-  textures-->uniform;
-  textures-->distinct;
-```
-
+![Bar Charts Hierarchy](img/bar_charts_hierarchy.svg)
 
 Technically the maximum amount of categories with distinct textures is limited by the amount of available textures. This is problematic, because appropriate distinguishable textures are rare when dealing with such low resolution.
 The width of bars with distinct texture is assumed to be 9 dots.
