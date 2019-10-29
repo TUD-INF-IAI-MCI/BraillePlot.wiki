@@ -131,7 +131,7 @@ In the following a table with all available properties is presented. All distanc
 ## Input Data Files (CSV)
 _Graßnick_
 
-We aim to support the same input data in CSV files as [SVG-Plott](https://gitlab.hrz.tu-chemnitz.de/s9716248--tu-dresden.de/SVG-Plott) does.
+We aim to support the same input data in CSV files as [SVG-Plott](https://github.com/TUD-INF-IAI-MCI/SVG-Plott) does.
 This includes unique csv patterns for:
 * Bar Charts
 * Categorical Bar Charts
@@ -151,7 +151,7 @@ At the moment of writing, the following patterns are supported:
   |...|...|
   |${Name_of_sample_n}|${Value_for_sample_n}|
 
-  [Example File](https://gitlab.hrz.tu-chemnitz.de/s9444737--tu-dresden.de/brailleplot/blob/master/src/main/resources/examples/csv/0_bar_chart.csv)
+  [Example File](../blob/master/src/main/resources/examples/csv/0_bar_chart.csv)
 
 
 ### Categorical Bar Charts
@@ -167,7 +167,7 @@ At the moment of writing, the following patterns are supported:
   |...|...|...|...|...|
   |${Name_of_dataset_n}|${Value_1_for_dataset_n_in_category_1}|${Value_2_for_dataset_n_in_category_2}|...|${Value_n_for_dataset_n_in_category_n}|
 
-  [Example File](https://gitlab.hrz.tu-chemnitz.de/s9444737--tu-dresden.de/brailleplot/blob/master/src/main/resources/examples/csv/0_bar_chart_categorical_vertical.csv)
+  [Example File](../blob/master/src/main/resources/examples/csv/0_bar_chart_categorical_vertical.csv)
 
 ### Scatter and Line Plots
 
@@ -185,7 +185,7 @@ At the moment of writing, the following patterns are supported:
   ||${YValue_1_for_dataset_n}|${YValue_2_for_dataset_n}|...|${YValue_n_for_dataset_n}
 
 
-  [Example File](https://gitlab.hrz.tu-chemnitz.de/s9444737--tu-dresden.de/brailleplot/blob/master/src/main/resources/examples/csv/1_scatter_plot.csv)
+  [Example File](../blob/master/src/main/resources/examples/csv/1_scatter_plot.csv)
 
 ### Global rules for all CSV patterns
   * Each column has to be separated by the `,` character
