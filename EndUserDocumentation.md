@@ -86,20 +86,7 @@ The configuration files specify the printers properties and a set of formats wit
 
 The Java Properties Format holds properties in a tree-like structure of dot-separated namespaces. Values are assigned by a simple '='. The structure of the config files is the following:
 
-```mermaid
-graph TD;
-  root-->printer;
-  root-->format;
-  printer-->name;
-  printer-->...;
-  format-->A4_landscape;
-  format-->B5_portrait;
-  A4_landscape-->width;
-  A4_landscape-->height;
-  A4_landscape-->characters_per_line;
-  A4_landscape-->....;
-  B5_portrait-->.....;
-```
+![Configuration files hierarchy](img/config_files_hierarchy.svg)
 
 ### Properties
 
