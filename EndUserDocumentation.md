@@ -99,7 +99,7 @@ In the following a table with all available properties is presented. All distanc
 || mode | enum | The modus operandi with which the printer should print. Not case-sensitive. Can be 'normalprinter' or name of concrete specialization in combination with the printers name(e.g. index_everest_d_v4_graphic_printer). | &#10004; | normalprinter
 || brailletable  | relative filename | A file containing a brailletable mapping for the exporter. | &#10004; | eurobraille.properties
 || floatingDot.support | true/false | The printers capability to print floating dots. | &#10004; | false
-|| floatingDot.resolution | non-negative double | The minimum distance between two dot centres. | &#10004; if floating dot is supported |
+|| floatingDot.resolution | non-negative double | The minimum distance between two dot centres. | &#10004; if floating dot is supported | 
 || constraint.[top,left] | non-negative double | The printers base indentation of printing area.| &#10004; | 0
 || constraint.[width,height] | non-negative double | The printers hardware limitation of printing area.| |
 || raster.constraint.[top,left] | non-negative double | Further raster constraints: border from top or left raster edge. Difference to 'printer.constraint': measured in full cells instead of mm.| &#10004; | 0
@@ -110,23 +110,28 @@ In the following a table with all available properties is presented. All distanc
 || raster.dotDistance.horizontal | non-negative double | Horizontal distance between two dots inside a braille cell. | &#10004; | 2.5
 || raster.dotDistance.vertical | non-negative double | Vertical distance between two dots inside a braille cell. | &#10004; | 2.5
 || raster.dotDiameter | non-negative double | Diameter of a single dot. | &#10004; | 1.5
-|| ... | ... | ... | ... | ... |
 | format.[name]. ||||||
 || page.width | non-negative integer | Horizontal page size. | &#10004; | 210
 || page.height | non-negative integer | Vertical page size. | &#10004; | 297
-|| margin.[top,left,bottom,right] | non-negative integer | Desired minimum margin from respective page border. (Can have greater size in real output, because it will be a multiple of the cell size.) | &#10004; | 0; left = 5
-|| ... | ... | ... | ... | ... |
-| representation.[name]. ||||||
+|| margin.[top,left,bottom,right] | non-negative integer | Desired minimum margin from respective page border. (Can have greater size in real output, because it will be a multiple of the cell size.) | &#10004; | 10
+| representation. ||||||
+|| general.nonexistentDataText | string | The placeholder text inserted for missing data. | &#10004; | n/a
+|| general.maxTitleHeight | non-negative non-zero integer | The maximum height of the diagram title bar in lines. | &#10004; | 2
+|| rasterize.barChart.maxBarThickness | non-negative integer | The maximum thickness of bars in braille cells. | &#10004; | 3
+|| rasterize.barChart.minBarThickness | non-negative integer | The minimum thickness of bars in braille cells. | &#10004; | 1
+|| rasterize.barChart.padding.title | integer | Vertical padding between title bar and diagram area in braille cells. | &#10004; | 0
+|| rasterize.barChart.padding.caption | integer | Horizontal padding between bar group cations and the bars in braille cells. | &#10004; | 1
+|| rasterize.barChart.padding.groups | integer | Vertical padding between two groups of bars (excluding borders) in braille cells. | &#10004; | 2
+|| rasterize.barChart.padding.bars | integer | Vertical padding between two bars in the same group (excluding borders) in braille cells. | &#10004; | 1
 || floatingDot.minBarWidth | non-negative double | The desired minimum bar width for bar charts. | &#10004; | 20
 || floatingDot.maxBarWidth | non-negative double | The desired maximum bar width for bar charts. | &#10004; | 30
 || floatingDot.minBarDist | non-negative double | The desired minimum distance between bars for bar charts. | &#10004; | 10
-|| floatingDot.secondAxis | true/false | Decides wether a second y-axis should be plotted on the right side for scatter and line plots. | &#10004; | true
-|| floatingDot.frames | true/false | Decides wether frames should be drawn around data points in scatter and line plots. One frame for each data series. | &#10004; | true
+|| floatingDot.secondAxis | true/false | Decides wether a second y-axis will be plotted on the right side. | &#10004; | true
+|| floatingDot.frames | true/false | Decides wether frames should be drawn around data points in line plots. | &#10004; | true
 || floatingDot.derivation | true/false | Decides wether numbered axes should be named with numbers or with letter derivations. | &#10004; | true
 || floatingDot.grid | true/false | Decides wether a grid should be drawn. | &#10004; | true
 || floatingDot.dotFrame | true/false | Decides wether only dot frames should be used for all data series for framed line plots. If floatingDot.frames is true, this attribute takes higher priority. | &#10004; | false
 || floatingDot.barAccumulation | true/false | Decides wether bar charts should be drawn as stacked bar charts (true) or grouped bar charts (false). | &#10004; | false
-|| ... | ... | ... | ... | ... |
 
 ## Input Data Files (CSV)
 _Graßnick_
