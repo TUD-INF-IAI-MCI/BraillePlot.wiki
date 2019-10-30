@@ -33,6 +33,115 @@ Currently, the javadoc is not available online, you have to generate it by hand 
 
 Note: Dependencies to the `util` package are not listed here.
 
+## Configuration System
+
+### Requirements
+
+An important goal of our project is to create not only a specialized solution for the given tasks, but to create a software which is extendable and flexible. We don't want to have all the various parameters that influence the diagram generation being coded into the source. Instead it is required to have a central location for all kinds of settings regarding the abilities of the used printer, the format to print on and the way how different aspects of data should be represented.
+
+One of my tasks was to design a software feature handling these configurations. I compared four different data structures that could be used to hold such information:
+
+- JSON
+- XML
+- Java Property Files
+- INI Files
+
+Criteria that should be considered when comparing the alternatives are:
+- readability for users without technical background
+- ease of implementing the parsing
+- structural abilities of the format
+
+A problem with using JSON and XML is that they are probably not very readable for all users and that the syntax can easily be broken unintentionally, making the configuration file not parseable if broken. The INI format is a windows specific format with very easy structure, leading to good readability, but ther is no native support for it in Java, which would require the use of a third party library. Java Property Files however can be used to create a similar simple structure with good readability, while also being natively supported in Java. (`java.util.Properties`). For this reason, it was decided to use this format.
+
+The configuration parameters in the Java Property Files will be structured in a tree-like fashion of dot separated different namespaces. The root namespaces are:
+
+- printer: Configuration parameters regarding the used printing device, its abilities and communication
+- format: Configuration parameters regarding the page format and layout.
+- representation: Configuration parameters regarding the behaviour of algorithms that generate a representation of input data.
+
+[See here for hierarchy and list of properties.](https://github.com/TUD-INF-IAI-MCI/BraillePlot/wiki/EndUserDocumentation#configuration-files)
+
+Another requirement was to design the configuration in a way that makes it possible to cascade different configuration files and to include configuration files into each other.
+
+The cascading of configuration files can be used to supply a default configuration that is delivered with the finished software, but still allowing the user to alter a subset of the parameters. The include function allows the definition of a set of standard formats in a separate file and use them in multiple configurations. (e.g. for different printing devices)
+
+### Architecture
+
+Altough it was decided to use Java Property Files, the feature is designed to be extendable by implementing other kinds of configuration parsers for different data structures by extending the abstract classes and implementing the interfaces a fully functional configuration parser is comprised of.
+
+The following diagrams describe the design of the parser and the internal representation of the configuration.
+![ConfigParser.svg](/uploads/940192ab5f998357863e892d02408db6/ConfigParser.svg)
+
+The class `Configurable` is the abstract superclass for everything that can be associated with user-defineable parameters. In our case these concrete configurable classes are `Printer`, `Representation` and `Format`. If new namespaces are required, for example in the case of an extension done to the software, they can be implemented by extending `Configurable`.
+
+![ConfigRepresentation.svg](/uploads/7d6c9656c00d4b0c75f602c79ce6de5b/ConfigRepresentation.svg)
+
+The cascading feature is implemented by `Configurable`'s fallback member and internal querying behaviour.
+
+The `Validator` interface is used to make sure that:
+
+1. Every paramter specified in the config is well-defined
+2. All required parameters are defined
+
+Currently you'll find one concrete implementation of the Validator, which is called `JavaPropertiesConfigurationValidator`.
+Valid parameters can be defined in the classes constructor in the following way:
+
+```
+        // Definition of type checker predicates
+        Predicate<String> requireEmpty = String::isEmpty;
+        Predicate<String> requireNotEmpty = requireEmpty.negate();
+        Predicate<String> requireInteger = JavaPropertiesConfigurationValidator::checkIfInteger;
+        Predicate<String> requireNonZero = JavaPropertiesConfigurationValidator::checkIfNonZero;
+        Predicate<String> requireDouble = JavaPropertiesConfigurationValidator::checkIfDouble;
+        Predicate<String> requireBoolean = JavaPropertiesConfigurationValidator::checkIfBoolean;
+        Predicate<String> requirePositive = JavaPropertiesConfigurationValidator::checkIfPositive;
+
+        // Definition of valid printer properties
+        definePrinterProperty("name", requireNotEmpty);
+        definePrinterProperty("mode", requireNotEmpty);
+        definePrinterProperty("brailletable", requireNotEmpty, false);  // checked in interpretation
+        definePrinterProperty("semantictable", requireNotEmpty, false); // before predicate validation
+        definePrinterProperty("floatingDot.support", requireBoolean);
+        definePrinterProperty("floatingDot.resolution", requireDouble.and(requirePositive), false);
+        definePrinterProperty("constraint.top", requireDouble.and(requirePositive));
+        // ...
+
+        // Definition of valid format properties
+        defineFormatProperty("page.width", requireInteger.and(requirePositive));
+        defineFormatProperty("page.height", requireInteger.and(requirePositive));
+        defineFormatProperty("margin.top", requireInteger.and(requirePositive));
+        // ...
+
+        // Definition of valid representation properties
+        defineRepresentationProperty("general.nonexistentDataText", requireNotEmpty);
+        defineRepresentationProperty("general.maxTitleHeight", requireInteger.and(requirePositive).and(requireNonZero));
+        defineRepresentationProperty("rasterize.barChart.maxBarThickness", requireInteger.and(requirePositive));
+        // ...
+```
+
+Whenever a new feature is added to the software it can define its configurable parameters at this central location. The value is validated with a predicate function. There is a standard set of predicates currently available, but if a new one is required it also can simply be added to the Validator class.
+
+The Configurable objects are created on program startup from the default and the user-defined config file. The parameters themselves can then be queried from any Configurable at any point in the program flow. For example, an algorithm generating a bar chart by rasterizing it onto a grid might be doing the following:
+
+```
+        // ...
+        mMaxBarThicknessCells = canvas.getRepresentation().getProperty("rasterize.barChart.maxBarThickness").toInt();
+        mMinBarThicknessCells = canvas.getRepresentation().getProperty("rasterize.barChart.minBarThickness").toInt();
+
+        mTitlePaddingCells = canvas.getRepresentation().getProperty("rasterize.barChart.padding.title").toInt();
+        mCaptionPaddingCells = canvas.getRepresentation().getProperty("rasterize.barChart.padding.caption").toInt();
+        nonexistentDataText = canvas.getRepresentation().getProperty("general.nonexistentDataText").toString();
+        // ...
+```
+
+As can be seen, the Configurable features methods to convert the internal value to the required data type. The caller has the responsibility to choose a data type that fits the valid value range of the property.
+
+Here is a sequence diagram showing the typical way the configuration is parsed and queried:
+
+![config_parser_example_sequence.svg](/uploads/03853fd6fdab09d0623d0f8a1588f92f/config_parser_example_sequence.svg)
+
+The finished configuration parsing system can be found in the package `de.tudresden.inf.mci.brailleplot.configparser`
+
 ## Layout and Box Model
 
 For the generation of a printable representation of anything, a model of the medium that is printed on is essential. While the package `brailleplot.printabledata` contains a model of data that can be sent to an embosser, it does so in a raw form, lacking information about the structure of the print medium (e.g. raster layout, multiple pages) and context information (printer, settings and similar).
